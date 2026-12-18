@@ -1,5 +1,7 @@
 # Cue — حجز تذاكر السينما
 
+[![Flutter CI](https://github.com/kazem-mohamed/flutter/actions/workflows/flutter-ci.yml/badge.svg)](https://github.com/kazem-mohamed/flutter/actions/workflows/flutter-ci.yml)
+
 تطبيق Flutter عربي لتصفح الأفلام وحجز تذاكر سينما تجريبية. بيانات الأفلام والصور تأتي من TMDB؛ الحسابات والمواعيد والحجوزات والإشعارات محلية على الجهاز. الدفع محاكاة ولا يُخصم أي مبلغ.
 
 ## مرجع التصميم
@@ -17,7 +19,7 @@ flutter pub get
 flutter run
 ```
 
-لو استلمت المصدر بدون مجلدات المنصات، نفّذ `flutter create --platforms=android,ios,web .` مرة واحدة قبل `flutter pub get`.
+للتشغيل على منصة معينة استخدم `flutter run -d chrome` للويب أو `flutter run -d android` لأندرويد. ملف `.env` للاستخدام المحلي؛ بناء الويب يضم التوكن ضمن ملفات العميل، لذلك يلزم خادم وسيط قبل نشره للعامة.
 
 ## المكتبات
 
@@ -44,11 +46,10 @@ flutter run
 ```sh
 flutter analyze
 flutter test
+flutter build web --release
 flutter build apk --release
 ```
 
-## لقطات الشاشة
-
-تُضاف لقطات من التطبيق بعد تشغيله على جهاز أو محاكي في `docs/screenshots/`.
+يعمل فحص GitHub Actions على كل تحديث لفرع `main` وكل طلب دمج إليه، باستخدام `.env.example` بدل توكن حقيقي.
 
 هذا المنتج يستخدم TMDB API لكنه غير معتمد أو موصى به من TMDB.
