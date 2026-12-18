@@ -48,24 +48,30 @@ class _MainShellState extends State<MainShell> {
       bottomNavigationBar: Material(
         color: context.colors.panel,
         child: SafeArea(
-            top: false,
-            child: SizedBox(
+          top: false,
+          child: Center(
+            heightFactor: 1,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 560),
+              child: SizedBox(
                 height: 64,
-                child: Row(
-                  children: [
-                    _navItem(context, 0, 'الرئيسية', Icons.home_outlined,
-                        Icons.home),
-                    _navItem(context, 1, 'بحث', Icons.search, Icons.search),
-                    _navItem(
-                        context,
-                        2,
-                        'تذاكري',
-                        Icons.confirmation_number_outlined,
-                        Icons.confirmation_number),
-                    _navItem(context, 3, 'حسابي', Icons.person_outline,
-                        Icons.person),
-                  ],
-                ))),
+                child: Row(children: [
+                  _navItem(
+                      context, 0, 'الرئيسية', Icons.home_outlined, Icons.home),
+                  _navItem(context, 1, 'بحث', Icons.search, Icons.search),
+                  _navItem(
+                      context,
+                      2,
+                      'تذاكري',
+                      Icons.confirmation_number_outlined,
+                      Icons.confirmation_number),
+                  _navItem(
+                      context, 3, 'حسابي', Icons.person_outline, Icons.person),
+                ]),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }
