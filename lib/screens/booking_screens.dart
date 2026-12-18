@@ -519,7 +519,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     Navigator.pushNamedAndRemoveUntil(
       context,
       AppRoutes.bookingSuccess,
-      ModalRoute.withName(AppRoutes.main),
+      (route) => route.isFirst,
       arguments: ticket.id,
     );
   }
@@ -818,7 +818,7 @@ class BookingSuccessScreen extends StatelessWidget {
               TextButton(
                 onPressed: () => Navigator.popUntil(
                   context,
-                  ModalRoute.withName(AppRoutes.main),
+                  (route) => route.isFirst,
                 ),
                 child: const Text('الرجوع للرئيسية'),
               ),

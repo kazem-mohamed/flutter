@@ -66,17 +66,18 @@ class CueApp extends StatelessWidget {
             AppRoutes.register => const AuthScreen(register: true),
             AppRoutes.main => const MainShell(),
             AppRoutes.tickets => const TicketsPage(),
-            AppRoutes.movieDetails =>
-              MovieDetailsScreen(settings.arguments as int),
+            AppRoutes.movieDetails => settings.arguments is int
+                ? MovieDetailsScreen(settings.arguments as int)
+                : const AuthGate(),
             AppRoutes.showtimes => const ShowtimesScreen(),
             AppRoutes.seats => const SeatsScreen(),
             AppRoutes.checkout => const CheckoutScreen(),
-            AppRoutes.bookingSuccess => BookingSuccessScreen(
-                settings.arguments as String,
-              ),
-            AppRoutes.ticketDetails => TicketDetailsScreen(
-                settings.arguments as String,
-              ),
+            AppRoutes.bookingSuccess => settings.arguments is String
+                ? BookingSuccessScreen(settings.arguments as String)
+                : const AuthGate(),
+            AppRoutes.ticketDetails => settings.arguments is String
+                ? TicketDetailsScreen(settings.arguments as String)
+                : const AuthGate(),
             AppRoutes.favorites => const FavoritesScreen(),
             AppRoutes.notifications => const NotificationsScreen(),
             AppRoutes.settings => const SettingsScreen(),
