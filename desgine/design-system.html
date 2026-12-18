@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cue — Brand & Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0809;--char:#151012;--surf:#1C1517;--elev:#261C1F;--line:#3A2A2E;--wine:#5A0F1E;--burg:#7A1428;--red:#C8102E;--redt:#E0334F;--bone:#F2EBE3;--sand:#B9ADA2;--ash:#8A7E76;--brass:#C9A66B;--ok:#3FA37A;--warn:#D9A441;--err:#E5484D;--info:#5B8DB8;--dis:#5E544F;
+--f:'IBM Plex Sans Arabic',system-ui,sans-serif;--fd:'Cormorant Garamond','Amiri',Georgia,serif;
+--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s7:32px;--s8:40px;--s9:56px;--r1:4px;--r2:8px;--r3:12px;--r4:20px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--ink);color:var(--bone);font:400 16px/1.6 var(--f);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.ar{font-family:var(--f);direction:rtl}
+nav.top{position:sticky;top:0;z-index:20;background:rgba(11,8,9,.94);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:10px 16px;align-items:center}
+nav.top svg{flex:none;height:26px;width:auto;margin-inline-end:12px;color:var(--bone)}
+nav.top a{flex:none;text-decoration:none;font:500 13px/1 var(--f);color:var(--sand);padding:9px 12px;border-radius:var(--r2)}
+nav.top a:hover{background:var(--elev);color:var(--bone)}
+nav.top a:focus-visible,.btn:focus-visible,.seat:focus-visible,.chip:focus-visible,.sw:focus-visible,.nv a:focus-visible{outline:2px solid var(--bone);outline-offset:2px}
+header.hero{padding:var(--s9) 20px;max-width:1080px;margin:auto;display:grid;gap:var(--s7);grid-template-columns:1.1fr .9fr;align-items:center}
+.hero h1{font:600 clamp(40px,7vw,76px)/1 var(--fd);letter-spacing:-.5px}
+.hero p{color:var(--sand);max-width:46ch;margin-top:var(--s4)}
+.hero .stage{aspect-ratio:1;background:radial-gradient(circle at 70% 50%,rgba(200,16,46,.22),transparent 55%),var(--char);border:1px solid var(--line);border-radius:var(--r3);display:grid;place-items:center}
+.hero .stage svg{width:62%;--dot:var(--red);color:var(--bone)}
+main{max-width:1080px;margin:auto;padding:0 20px 96px}
+section{padding-top:var(--s9);border-top:1px solid var(--line);margin-top:var(--s9)}
+h2{font:600 clamp(28px,4vw,40px)/1.1 var(--fd);margin-bottom:var(--s2)}
+h2+.sub{color:var(--ash);margin-bottom:var(--s6);font-size:14px}
+h3{font:600 16px/1.3 var(--f);margin:var(--s7) 0 var(--s3)}
+p.lead{color:var(--sand);max-width:68ch;margin-bottom:var(--s4)}
+.grid{display:grid;gap:var(--s4)}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.panel{background:var(--char);border:1px solid var(--line);border-radius:var(--r3);padding:var(--s5)}
+.panel.light{background:var(--bone);color:var(--ink);--dot:var(--red)}
+.panel.red{background:var(--red)}
+.cap{font:500 12px/1.4 var(--f);color:var(--ash);margin-top:var(--s2)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--sand);font-size:12px}
+.scroll{overflow-x:auto}
+code,.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--sand)}
+/* swatches */
+.sw{border:1px solid var(--line);border-radius:var(--r3);overflow:hidden;background:var(--char);text-align:start;cursor:pointer;color:inherit;font:inherit;padding:0}
+.sw i{display:block;height:72px}.sw span{display:block;padding:10px 12px;font-size:13px}.sw b{display:block;font-weight:600}.sw em{font-style:normal;color:var(--ash);font-size:12px}
+.bar{display:flex;border-radius:var(--r3);overflow:hidden;height:56px;border:1px solid var(--line)}.bar i{flex:1}
+/* buttons */
+.btn{height:48px;min-width:96px;padding:0 20px;border-radius:var(--r3);font:600 14px/1 var(--f);letter-spacing:.3px;border:1.5px solid transparent;display:inline-flex;gap:8px;align-items:center;justify-content:center;cursor:pointer;transition:transform .09s ease-out,background .16s,box-shadow .16s;color:var(--bone);background:none}
+.btn.p{background:var(--red);color:#fff}.btn.p:hover{background:#D91A38}.btn.p:active,.btn.p.pr{background:var(--burg);transform:scale(.98)}
+.btn.s{background:var(--elev);border-color:var(--line)}.btn.s:hover{background:#30232A}.btn.s:active,.btn.s.pr{background:var(--surf);transform:scale(.98)}
+.btn.o{border-color:var(--sand)}.btn.o:hover{background:rgba(242,235,227,.06)}.btn.o:active,.btn.o.pr{background:rgba(242,235,227,.14);transform:scale(.98)}
+.btn.t{color:var(--redt);padding:0 12px;min-width:48px}.btn.t:hover{text-decoration:underline}.btn.t:active,.btn.t.pr{background:rgba(224,51,79,.14)}
+.btn.d{background:#B3262B;color:#fff}.btn.d:hover{background:#C42E33}.btn.d:active,.btn.d.pr{background:#8F1D21;transform:scale(.98)}
+.btn.fo{outline:2px solid var(--bone);outline-offset:2px}
+.btn:disabled{background:var(--surf);color:var(--dis);border-color:transparent;cursor:not-allowed;transform:none}
+.btn.ld{pointer-events:none}.btn.ld::before{content:"";width:16px;height:16px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.ib{width:48px;min-width:48px;padding:0;border-radius:50%}
+/* inputs */
+.fld{display:grid;gap:6px}.fld label{font:600 12px/1 var(--f);color:var(--sand);letter-spacing:.3px}
+.in{display:flex;align-items:center;gap:10px;height:52px;padding:0 16px;border-radius:var(--r3);background:var(--char);border:1.5px solid var(--line);color:var(--bone);transition:border-color .16s,box-shadow .16s}
+.in input{flex:1;min-width:0;background:none;border:0;color:inherit;font:400 16px var(--f);outline:0;caret-color:var(--redt)}
+.in input::placeholder{color:var(--ash)}.in input::selection{background:rgba(200,16,46,.45)}
+.in:focus-within,.in.fo{border-color:var(--redt);box-shadow:0 0 0 3px rgba(200,16,46,.25)}
+.in.er{border-color:var(--err)}.in.ok{border-color:var(--ok)}.in.dz{background:var(--surf);color:var(--dis)}.in.ro{border-style:dashed;background:transparent}
+.hint{font-size:12px;color:var(--ash)}.hint.er{color:#FF8A8E}.hint.ok{color:#6FCFA6}
+.in svg,.ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* cards */
+.pc{width:100%;max-width:170px}.pc .art{aspect-ratio:2/3;border-radius:var(--r3);position:relative;overflow:hidden;background:linear-gradient(160deg,#4a1220,#150c0f 70%);border:1px solid var(--line);display:flex;align-items:flex-end;padding:12px;font:600 20px/1 var(--fd)}
+.pc .art.fb{background:var(--surf);display:grid;place-items:center;color:var(--dis)}.pc .art.fb svg{width:44px;color:var(--dis);--dot:var(--dis)}
+.rate{position:absolute;top:8px;inset-inline-start:8px;background:rgba(11,8,9,.82);border:1px solid var(--line);border-radius:var(--r2);padding:4px 8px;font:700 12px/1 var(--f);display:flex;gap:4px;align-items:center;font-variant-numeric:tabular-nums}
+.rate svg{width:12px;height:12px;fill:var(--brass);stroke:none}
+.pc h4{font:600 14px/1.3 var(--f);margin-top:10px}.pc small{color:var(--ash);font-size:12px}
+.sk{background:linear-gradient(90deg,var(--surf) 30%,var(--elev) 50%,var(--surf) 70%);background-size:300% 100%;animation:sh 1.4s linear infinite;border-radius:var(--r3)}@keyframes sh{to{background-position:-300% 0}}
+.feat{aspect-ratio:16/9;border-radius:var(--r3);border:1px solid var(--line);background:linear-gradient(180deg,transparent 35%,rgba(11,8,9,.95)),linear-gradient(120deg,#5A0F1E,#1b1013 60%);padding:16px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.feat h4{font:600 28px/1 var(--fd)}
+.tk{display:flex;background:var(--elev);border:1px solid var(--line);border-radius:var(--r3);overflow:hidden}
+.tk .l{padding:16px;flex:1}.tk .r{border-inline-start:2px dashed var(--line);padding:12px;display:grid;place-items:center;position:relative}
+.qr{display:grid;grid-template-columns:repeat(15,5px);gap:0;background:#fff;padding:6px;border-radius:var(--r2)}.qr i{width:5px;height:5px}.qr i.k{background:#000}
+/* chips & badges */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--sand);font:500 13px var(--f);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.chip[aria-pressed=true]::before{content:"✓";font-size:12px}
+.bd{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:var(--r1);font:600 11px/1 var(--f);letter-spacing:.4px;border:1.5px solid var(--sand);color:var(--sand)}
+.bd.age{border-color:var(--bone);color:var(--bone)}.bd.vip{border-color:var(--brass);color:var(--brass)}.bd.new{background:var(--red);border-color:var(--red);color:#fff}
+/* nav */
+.phone{width:min(100%,340px);border:1px solid var(--line);border-radius:28px;background:var(--ink);overflow:hidden;margin:auto}
+.bar-t{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--line);font:600 16px var(--f)}
+.nv{display:flex;border-top:1px solid var(--line);background:var(--char)}
+.nv a{flex:1;text-decoration:none;display:grid;justify-items:center;gap:4px;padding:10px 0 12px;font:500 11px/1 var(--f);color:var(--ash);position:relative}
+.nv a[aria-current]{color:var(--bone)}.nv a[aria-current]::before{content:"";position:absolute;top:0;width:28px;height:3px;background:var(--red);border-radius:0 0 3px 3px}
+.nv a[aria-current] .ic{fill:rgba(242,235,227,.18)}
+.seg{display:inline-flex;background:var(--char);border:1px solid var(--line);border-radius:var(--r3);padding:4px}
+.seg button{height:36px;padding:0 16px;border:0;border-radius:var(--r2);background:none;color:var(--sand);font:600 13px var(--f);cursor:pointer;transition:background .16s}
+.seg button[aria-pressed=true]{background:var(--elev);color:var(--bone);box-shadow:inset 0 0 0 1px var(--line)}
+/* feedback */
+.dlg{background:var(--elev);border:1px solid var(--line);border-radius:var(--r4);padding:24px;max-width:340px;box-shadow:0 16px 40px rgba(0,0,0,.55)}
+.dlg h4{font:600 20px/1.2 var(--fd);margin-bottom:8px}.dlg p{color:var(--sand);font-size:14px;margin-bottom:20px}.dlg .row{display:flex;gap:8px;justify-content:flex-end}
+.sheet{background:var(--elev);border:1px solid var(--line);border-bottom:0;border-radius:var(--r4) var(--r4) 0 0;padding:12px 20px 24px;max-width:340px}
+.sheet::before{content:"";display:block;width:36px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 16px}
+.toast{display:flex;gap:10px;align-items:center;background:var(--bone);color:var(--ink);border-radius:var(--r3);padding:12px 16px;font:500 14px var(--f);box-shadow:0 6px 16px rgba(0,0,0,.45);max-width:340px}
+.toast .ic{stroke:var(--ok)}
+.empty{text-align:center;padding:24px;border:1px dashed var(--line);border-radius:var(--r3)}.empty .ic{width:32px;height:32px;color:var(--ash);margin-bottom:8px}
+.off{background:var(--wine);border-radius:var(--r2);padding:10px 14px;font-size:13px;display:flex;gap:8px;align-items:center}
+/* seats */
+.seatwrap{max-width:420px;margin:auto}
+.screen{height:30px;border-top:4px solid var(--bone);border-radius:50% 50% 0 0/100% 100% 0 0;opacity:.75;margin:0 8% 6px}
+.scr-l{text-align:center;font-size:12px;color:var(--ash);margin-bottom:16px}
+.rows{display:grid;gap:6px}.rw{display:grid;grid-template-columns:18px repeat(5,1fr) 14px repeat(5,1fr) 18px;gap:5px;align-items:center}
+.rw b{font:600 11px var(--f);color:var(--ash);text-align:center}
+.seat{aspect-ratio:1;border-radius:8px 8px 3px 3px;border:1.5px solid var(--sand);background:transparent;color:var(--sand);font:600 10px var(--f);cursor:pointer;padding:0;transition:transform .14s ease-out,background .14s;font-variant-numeric:tabular-nums}
+.seat.vip{border-color:var(--brass);color:var(--brass)}
+.seat.occ{border-color:var(--line);background:repeating-linear-gradient(45deg,#1d1517 0 3px,#2a1e21 3px 6px);color:var(--dis);cursor:not-allowed}
+.seat.sel{background:var(--red);border-color:var(--red);color:#fff;transform:scale(1.06)}
+.seat:active:not(.occ){transform:scale(.94)}
+.leg{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:20px 0;font-size:12px;color:var(--sand)}.leg span{display:flex;gap:6px;align-items:center}.leg .seat{width:20px;cursor:default;font-size:9px;transform:none}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:16px}
+.price{font:600 22px/1 var(--f);font-variant-numeric:tabular-nums}
+.step{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:var(--r3)}.step button{width:44px;height:44px;border:0;background:none;color:var(--bone);font:600 20px var(--f);cursor:pointer}.step output{min-width:32px;text-align:center;font:600 16px var(--f)}
+.pm{display:flex;gap:12px;align-items:center;border:1.5px solid var(--bone);border-radius:var(--r3);padding:12px 16px;background:var(--char)}
+.pm .cardi{width:40px;height:28px;border-radius:4px;background:var(--burg)}
+.line{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;color:var(--sand)}.line.t{color:var(--bone);font-weight:600;border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
+.ico{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:12px}.ico div{text-align:center;font-size:12px;color:var(--sand);background:var(--char);border:1px solid var(--line);border-radius:var(--r3);padding:16px 8px}.ico .ic{display:block;margin:0 auto 8px;width:24px;height:24px;color:var(--bone)}
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:16px}.dd ul{list-style:none;padding:0}.dd li{padding:8px 0 8px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--sand)}
+.dd h3{margin-top:0}
+.sp{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--sand);padding:4px 0}.sp i{display:block;background:var(--red);height:12px;border-radius:2px}
+.shd{height:80px;border-radius:var(--r3);background:var(--elev);display:grid;place-items:center;font-size:12px;color:var(--sand)}
+.rd{width:64px;height:64px;background:var(--elev);border:1.5px solid var(--sand);display:grid;place-items:center;font-size:12px}
+#toast{position:fixed;bottom:20px;left:50%;translate:-50% 0;background:var(--bone);color:var(--ink);border-radius:999px;padding:10px 18px;font:600 13px var(--f);opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+#toast.on{opacity:1}
+@media(max-width:760px){header.hero{grid-template-columns:1fr}.dd{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="mark" viewBox="0 0 64 64"><path d="M48.85 17.86A22 22 0 1 0 48.85 46.14" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="46" cy="32" r="5" fill="var(--dot,#C8102E)"/></symbol>
+<symbol id="lock" viewBox="0 0 200 64"><use href="#mark" width="64" height="64"/><g fill="none" stroke="currentColor" stroke-width="6"><path d="M111.3 20.7A16 16 0 1 0 111.3 43.3"/><path d="M128 16V34A11 11 0 0 0 150 34V16"/><path d="M170 16V48M170 19H190M170 32H186M170 45H190"/></g></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 6h18v3a2 2 0 0 0 0 6v3H3v-3a2 2 0 0 0 0-6z"/><path d="M14 6v2M14 11v2M14 16v2"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5v.1M3 3l18 18"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.8 6 6.2.6-4.7 4.2 1.5 6.2L12 16.8 6.2 20l1.5-6.2L3 9.6 9.2 9z"/></symbol>
+</svg>
+
+<nav class="top" aria-label="Sections">
+<svg viewBox="0 0 200 64" aria-label="Cue" style="--dot:var(--red)"><use href="#lock"/></svg>
+<a href="#logo">Logo</a><a href="#color">Color</a><a href="#type">Type</a><a href="#layout">Layout</a><a href="#buttons">Buttons</a><a href="#inputs">Inputs</a><a href="#cards">Cards</a><a href="#navigation">Navigation</a><a href="#feedback">Feedback</a><a href="#seats">Seats</a><a href="#booking">Booking</a><a href="#icons">Icons</a><a href="#motion">Motion</a><a href="#rules">Rules</a>
+</nav>
+
+<header class="hero">
+<div>
+<h1>Cue</h1>
+<p>The design system for the Cue booking app: tokens, components and rules, written to match the Flutter implementation name for name.</p>
+<p class="ar" lang="ar">نظام التصميم الخاص بتطبيق Cue لحجز السينما. كل قيمة هنا ليها اسم ثابت يتنقل زي ما هو للكود.</p>
+<div style="margin-top:24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span style="font-size:13px;color:var(--sand)">Preview components in</span><div class="seg" role="group" aria-label="Direction"><button aria-pressed="true" data-dir="ltr">LTR · English</button><button aria-pressed="false" data-dir="rtl">RTL · عربي</button></div></div>
+</div>
+<div class="stage"><svg viewBox="0 0 64 64" role="img" aria-label="Cue mark"><use href="#mark"/></svg></div>
+</header>
+
+<main>
+<section id="logo">
+<h2>Logo</h2><div class="sub ar" lang="ar">الشعار</div>
+<p class="lead">The mark is a ring with an opening, and a single dot sitting in that opening. In a projection booth, that dot is the cue mark: the flash in the corner of the frame that tells the projectionist to switch reels. It is the signal that the next scene is about to begin, which is also what booking a seat is. The ring doubles as the letter C and as a lens aperture.</p>
+<div class="grid g2">
+<div class="panel" style="display:grid;place-items:center;min-height:180px"><svg viewBox="0 0 200 64" style="width:220px;color:var(--bone);--dot:var(--red)" role="img" aria-label="Primary logo"><use href="#lock"/></svg></div>
+<div class="panel light" style="display:grid;place-items:center;min-height:180px"><svg viewBox="0 0 200 64" style="width:220px;color:var(--ink)" role="img" aria-label="Logo on light"><use href="#lock"/></svg></div>
+<div class="panel" style="display:flex;gap:24px;align-items:center;justify-content:center;min-height:180px">
+<svg viewBox="0 0 64 64" style="width:72px;color:var(--bone)" role="img" aria-label="Icon mark"><use href="#mark"/></svg>
+<svg viewBox="0 0 64 64" style="width:72px;color:var(--bone);--dot:var(--bone)" role="img" aria-label="Monochrome mark"><use href="#mark"/></svg>
+<svg viewBox="0 0 64 64" style="width:72px;color:var(--ink);--dot:var(--ink)" role="img" aria-label="Mono dark"><use href="#mark" /></svg>
+</div>
+<div class="panel" style="display:flex;gap:20px;align-items:center;justify-content:center;min-height:180px">
+<div style="width:96px;height:96px;border-radius:22px;background:var(--red);display:grid;place-items:center"><svg viewBox="0 0 64 64" style="width:62px;color:var(--bone);--dot:var(--ink)" role="img" aria-label="App icon"><use href="#mark"/></svg></div>
+<div style="width:56px;height:56px;border-radius:13px;background:var(--red);display:grid;place-items:center"><svg viewBox="0 0 64 64" style="width:36px;color:var(--bone);--dot:var(--ink)"><use href="#mark"/></svg></div>
+</div></div>
+<p class="cap">Primary lockup (dark and light) · icon mark, monochrome light, monochrome dark · app icon at 96 and 56. The files are in <code>assets/logo/</code>.</p>
+<h3>Clear space and minimum size</h3>
+<div class="grid g2"><div class="panel" style="display:grid;place-items:center"><div style="padding:16px;border:1px dashed var(--red)"><svg viewBox="0 0 200 64" style="width:180px;display:block;color:var(--bone);--dot:var(--red)"><use href="#lock"/></svg></div></div>
+<div class="panel"><table><tr><th>Rule</th><th>Value</th></tr><tr><td>Clear space</td><td>Half the mark height on every side</td></tr><tr><td>Lockup minimum</td><td>88 px wide on screen</td></tr><tr><td>Mark minimum</td><td>16 px</td></tr><tr><td>Dot color</td><td>Cinema Red, or follows the ring in monochrome</td></tr></table></div></div>
+</section>
+
+<section id="color">
+<h2>Color</h2><div class="sub ar" lang="ar">الألوان</div>
+<p class="lead">Warm blacks and a single signature red. Neutrals lean slightly red so that the red never feels pasted on. Click any swatch to copy its HEX. Cinema Red is for fills with white text; on dark surfaces, use Red Text for small red type so contrast stays above 4.5:1.</p>
+<div class="bar" style="margin-bottom:16px"><i style="background:#0B0809"></i><i style="background:#151012"></i><i style="background:#1C1517"></i><i style="background:#5A0F1E"></i><i style="background:#7A1428"></i><i style="background:#C8102E"></i><i style="background:#F2EBE3"></i></div>
+<div class="grid g3" id="swatches"></div>
+</section>
+
+<section id="type">
+<h2>Typography</h2><div class="sub ar" lang="ar">الخطوط</div>
+<p class="lead">Cormorant Garamond (Latin) and Amiri (Arabic) set titles and movie names with an editorial voice. IBM Plex Sans Arabic carries everything functional, in both scripts, so interface text never switches typeface mid-sentence. Prices, ratings and seat numbers use tabular figures.</p>
+<div class="panel scroll"><table id="tt"></table></div>
+</section>
+
+<section id="layout">
+<h2>Spacing, grid and elevation</h2><div class="sub ar" lang="ar">المسافات والشبكة</div>
+<div class="grid g2">
+<div class="panel"><h3 style="margin-top:0">Spacing scale (4 px base)</h3><div id="spc"></div></div>
+<div class="panel"><h3 style="margin-top:0">Layout rules</h3><table><tr><td>Screen margin</td><td>20 px (16 px under 360 px wide)</td></tr><tr><td>Section gap</td><td>32 px</td></tr><tr><td>Card padding</td><td>16 px</td></tr><tr><td>Component gap</td><td>8 / 12 px</td></tr><tr><td>Content width</td><td>Fluid on phones, 560 px max on tablets</td></tr><tr><td>Safe areas</td><td>Always inside <code>SafeArea</code>; bottom nav adds inset</td></tr><tr><td>Poster grid</td><td>2 columns under 400 px, 3 from 400 px, ratio 2:3</td></tr></table></div></div>
+<h3>Radius</h3>
+<div class="chips" style="gap:16px"><div><div class="rd" style="border-radius:4px">4</div><p class="cap">badge</p></div><div><div class="rd" style="border-radius:8px">8</div><p class="cap">seat, tag</p></div><div><div class="rd" style="border-radius:12px">12</div><p class="cap">button, input, card</p></div><div><div class="rd" style="border-radius:20px">20</div><p class="cap">dialog, sheet</p></div><div><div class="rd" style="border-radius:50%">full</div><p class="cap">chip, avatar</p></div></div>
+<h3>Elevation</h3>
+<div class="grid g3"><div class="shd">e0 · flat, 1 px border</div><div class="shd" style="box-shadow:0 1px 2px rgba(0,0,0,.4)">e1 · cards</div><div class="shd" style="box-shadow:0 6px 16px rgba(0,0,0,.45)">e2 · toast</div><div class="shd" style="box-shadow:0 16px 40px rgba(0,0,0,.55)">e3 · dialog</div></div>
+<p class="cap">On a dark app, depth comes from surface lightness first and shadow second. Focus uses a ring, never a glow.</p>
+</section>
+
+<section id="buttons">
+<h2>Buttons</h2><div class="sub ar" lang="ar">الأزرار</div>
+<p class="lead">Height 48, minimum width 96, horizontal padding 20, radius 12, label font Label Large. Press scales to 0.98 in 90 ms. Loading keeps the label and adds a spinner, so the button never changes width.</p>
+<div class="panel scroll demo"><table id="bt"></table></div>
+<div class="panel demo" style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn p ib" aria-label="Add to favorites"><svg class="ic"><use href="#i-heart"/></svg></button><button class="btn s ib" aria-label="Notifications"><svg class="ic"><use href="#i-bell"/></svg></button><button class="btn p" style="border-radius:999px;height:56px;padding:0 24px"><svg class="ic"><use href="#i-ticket"/></svg>Book now</button><button class="btn d"><svg class="ic"><use href="#i-trash"/></svg>Cancel booking</button></div>
+<p class="cap">Icon button 48 × 48 · floating action: pill, 56 high · destructive always carries an icon and a verb, never color alone.</p>
+</section>
+
+<section id="inputs">
+<h2>Inputs and forms</h2><div class="sub ar" lang="ar">الحقول</div>
+<p class="lead">Height 52, padding 16, border 1.5, radius 12. The label sits above the field, always visible. Errors add an icon and a sentence that says what to change. Success only appears after validation, never while typing.</p>
+<div class="grid g2 demo" id="ins"></div>
+<h3>Field types</h3>
+<div class="grid g2 demo">
+<div class="fld"><label>Email · البريد الإلكتروني</label><div class="in"><svg><use href="#i-pin"/></svg><input type="email" placeholder="name@example.com" dir="ltr"></div></div>
+<div class="fld"><label>Password · كلمة المرور</label><div class="in"><svg><use href="#i-lock"/></svg><input type="password" value="cinema123" dir="ltr"><button class="btn t" style="height:32px;min-width:0;padding:0 8px" onclick="var i=this.previousElementSibling;i.type=i.type=='password'?'text':'password';this.textContent=i.type=='password'?'Show':'Hide'">Show</button></div></div>
+<div class="fld"><label>Search · بحث</label><div class="in" style="border-radius:999px"><svg><use href="#i-search"/></svg><input placeholder="Search movies · ابحث عن فيلم"></div></div>
+<div class="fld"><label>Phone · الموبايل</label><div class="in"><span class="mono" dir="ltr">+20</span><input inputmode="tel" placeholder="10 1234 5678" dir="ltr"></div></div>
+<div class="fld"><label>Verification code · كود التحقق</label><div style="display:flex;gap:8px" dir="ltr" id="otp"></div></div>
+<div class="fld"><label>Notes · ملاحظات</label><div class="in" style="height:auto;padding:12px 16px"><textarea rows="3" style="flex:1;background:none;border:0;color:inherit;font:400 16px var(--f);outline:0;resize:none" placeholder="Anything for the cinema?"></textarea></div></div>
+</div>
+<p class="cap">Date picker, dropdown and select reuse the same container (52 high, chevron as trailing icon) and open a bottom sheet on phones. Checkbox 24 × 24 radius 6, radio 24 round, switch 52 × 32; each shows a mark inside, so on/off never relies on color.</p>
+</section>
+
+<section id="cards">
+<h2>Cards</h2><div class="sub ar" lang="ar">الكروت</div>
+<p class="lead">Posters keep the 2:3 ratio of the real TMDB artwork and are never cropped to a square; the image fills the frame with <code>BoxFit.cover</code> on a 2:3 box. Overlays exist only where text sits on an image.</p>
+<div class="grid demo" style="grid-template-columns:repeat(auto-fit,minmax(150px,170px));justify-content:start;gap:20px">
+<div class="pc"><div class="art"><span class="rate"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg>8.1</span>Nightfall</div><h4>Nightfall</h4><small>Thriller · 2h 05m</small></div>
+<div class="pc"><div class="art fb"><svg viewBox="0 0 64 64"><use href="#mark"/></svg></div><h4>Poster unavailable</h4><small>Fallback state</small></div>
+<div class="pc"><div class="sk" style="aspect-ratio:2/3"></div><div class="sk" style="height:14px;margin-top:10px;width:80%"></div><div class="sk" style="height:12px;margin-top:6px;width:50%"></div></div>
+</div>
+<div class="grid g2 demo" style="margin-top:24px">
+<div><div class="feat"><span class="bd new" style="width:max-content">Now showing</span><h4>The Last Reel</h4><span style="font-size:13px;color:var(--sand)">Drama · 2h 18m</span></div><p class="cap">Featured · 16:9 backdrop, bottom gradient only behind text</p></div>
+<div><div class="tk"><div class="l"><div style="font:600 20px/1.1 var(--fd)">Nightfall</div><div style="font-size:13px;color:var(--sand);margin:8px 0">Hall 3 · Fri 20 Dec · 20:00</div><div class="chips"><span class="bd vip">VIP</span><span class="mono">G4, G5</span></div></div><div class="r"><div class="qr" id="qr"></div></div></div><p class="cap">Ticket · illustrative code pattern, not scannable</p></div>
+</div>
+<p class="cap" style="margin-top:16px">Cinema, showtime, booking, review, cast and profile cards follow the same recipe: 12 radius, surface <code>char</code>, 1 px <code>line</code> border, 16 padding, title in Title Medium, metadata in Body Small <code>ash</code>.</p>
+</section>
+
+<section id="navigation">
+<h2>Navigation</h2><div class="sub ar" lang="ar">التنقل</div>
+<div class="grid g2">
+<div class="phone demo"><div class="bar-t"><span>Tickets</span><svg class="ic"><use href="#i-bell"/></svg></div><div style="padding:16px;min-height:90px;color:var(--sand);font-size:14px">Content area</div><nav class="nv" id="nv"><a href="#navigation" aria-current="page"><svg class="ic"><use href="#i-home"/></svg>Home</a><a href="#navigation"><svg class="ic"><use href="#i-search"/></svg>Search</a><a href="#navigation"><svg class="ic"><use href="#i-ticket"/></svg>Tickets</a><a href="#navigation"><svg class="ic"><use href="#i-user"/></svg>Profile</a></nav></div>
+<div class="panel"><table><tr><th>Element</th><th>Rule</th></tr><tr><td>Bottom nav</td><td>64 high plus inset. Selected: filled icon, bone label, 3 px red bar on top. Unselected: ash. Pressed: ripple of 12% bone</td></tr><tr><td>Top bar</td><td>56 high, title Title Large. Collapses on scroll to 48</td></tr><tr><td>Back</td><td>48 × 48 icon button, mirrors in RTL</td></tr><tr><td>Segmented</td><td>36 high inside a 44 container; selected uses surface plus border</td></tr><tr><td>Transitions</td><td>Push: fade plus 16 px slide, 300 ms. Tab switch: fade, 160 ms</td></tr></table>
+<div class="seg demo" style="margin-top:16px" id="seg"><button aria-pressed="true">Active</button><button aria-pressed="false">Past</button><button aria-pressed="false">Cancelled</button></div></div></div>
+</section>
+
+<section id="feedback">
+<h2>Dialogs, sheets and feedback</h2><div class="sub ar" lang="ar">التنبيهات</div>
+<div class="grid g2 demo">
+<div class="dlg" role="dialog" aria-label="Cancel booking"><h4>Cancel this booking?</h4><p>Seats G4 and G5 will be released. Cancellation is available until 2 hours before the show.</p><div class="row"><button class="btn t">Keep booking</button><button class="btn d"><svg class="ic"><use href="#i-trash"/></svg>Cancel booking</button></div></div>
+<div class="sheet"><div style="font:600 16px var(--f);margin-bottom:12px">Choose a cinema</div><div class="pm" style="margin-bottom:8px"><svg class="ic"><use href="#i-pin"/></svg>Downtown · Hall 3</div><div class="pm" style="border-color:var(--line)"><svg class="ic"><use href="#i-pin"/></svg>Riverside · Hall 1</div></div>
+<div><div class="toast"><svg class="ic"><use href="#i-check"/></svg>Booking confirmed</div><p class="cap">Snackbar and toast: 4 s, bottom, above the nav. Same verb as the button that caused it.</p></div>
+<div><div class="off"><svg class="ic"><use href="#i-wifi"/></svg>You are offline. Showing saved movies.</div><p class="cap">Offline banner: persistent until the connection returns.</p></div>
+<div class="empty"><svg class="ic"><use href="#i-ticket"/></svg><div style="font-weight:600">No tickets yet</div><div class="cap" style="margin:4px 0 12px">Your bookings will appear here.</div><button class="btn p" style="height:44px">Browse movies</button></div>
+<div class="empty"><svg class="ic"><use href="#i-warn"/></svg><div style="font-weight:600">Couldn't load movies</div><div class="cap" style="margin:4px 0 12px">Check your connection and try again.</div><button class="btn s" style="height:44px">Try again</button></div>
+</div>
+<p class="cap">Dialogs close with the scrim, back button or either action; a destructive action is never the only button. Tooltips (web and desktop) appear after 500 ms and are 12 px text on <code>elev</code>.</p>
+</section>
+
+<section id="seats">
+<h2>Cinema seating</h2><div class="sub ar" lang="ar">الكراسي</div>
+<p class="lead">Each state differs by shape or mark as well as color: available shows its number, selected is filled and shows a check, occupied is hatched with a cross, VIP carries a brass border. Seat is 8 radius on top and 3 below, which reads as a seat back. Pressed scales to 0.94, selected to 1.06 in 140 ms. Maximum 6 seats per booking.</p>
+<div class="panel"><div class="seatwrap demo" dir="ltr">
+<div class="screen"></div><div class="scr-l">Screen · الشاشة</div>
+<div class="rows" id="map"></div>
+<div class="leg"><span><i class="seat">1</i>Available</span><span><i class="seat sel">✓</i>Selected</span><span><i class="seat occ">✕</i>Taken</span><span><i class="seat vip">1</i>VIP</span></div>
+<div class="sum"><div><div class="cap" style="margin:0" id="sl">No seats selected</div><div class="price" id="tot">0 EGP</div></div><button class="btn p" id="go" disabled>Continue</button></div>
+</div></div>
+<p class="cap">Row labels at both ends, a 14 px aisle, seat targets stay at least 32 px on a 360 px screen (the grid scales with width). Standard 80 EGP, VIP rows G and H 140 EGP — placeholder prices.</p>
+</section>
+
+<section id="booking">
+<h2>Booking components</h2><div class="sub ar" lang="ar">مكونات الحجز</div>
+<div class="grid g2 demo">
+<div class="panel"><div class="cap" style="margin:0 0 8px">Date</div><div class="chips" id="dt"></div><div class="cap" style="margin:16px 0 8px">Showtime</div><div class="chips" id="tm"></div><div class="cap" style="margin:16px 0 8px">Tickets</div><div class="step" dir="ltr"><button aria-label="Fewer" id="m">−</button><output id="q">2</output><button aria-label="More" id="pl">+</button></div></div>
+<div class="panel"><div class="chips" style="margin-bottom:12px"><span class="bd age">PG-13</span><span class="bd">2h 05m</span><span class="bd">Thriller</span><span class="bd">Drama</span></div>
+<div class="line"><span>2 × VIP seat</span><span class="mono">280 EGP</span></div><div class="line"><span>Booking fee</span><span class="mono">10 EGP</span></div><div class="line"><span>Promo CUE10</span><span class="mono">−29 EGP</span></div><div class="line t"><span>Total</span><span class="price" style="font-size:18px">261 EGP</span></div>
+<div class="pm" style="margin-top:16px"><div class="cardi"></div><div><div style="font-weight:600;font-size:14px">Card ending 4417</div><div class="cap" style="margin:0">Expires 08/28</div></div></div></div>
+</div>
+<p class="cap">Confirmation shows the ticket card, the booking code in Numeric style, and two actions: View ticket (primary) and Back to home (text).</p>
+</section>
+
+<section id="icons">
+<h2>Icons</h2><div class="sub ar" lang="ar">الأيقونات</div>
+<p class="lead">24 px grid, 1.75 px stroke, round caps and joins, outlined by default and filled for the selected state. Directional icons (back, chevron, arrows) mirror in RTL; clock, ticket and logo do not.</p>
+<div class="ico demo" id="icl"></div>
+</section>
+
+<section id="motion">
+<h2>Motion, scrolling and responsiveness</h2><div class="sub ar" lang="ar">الحركة والتمرير</div>
+<div class="panel scroll"><table><tr><th>Interaction</th><th>Duration</th><th>Curve</th><th>Purpose</th></tr>
+<tr><td>Button and card press</td><td>90 ms</td><td>easeOut</td><td>Confirms the touch</td></tr><tr><td>Input focus</td><td>160 ms</td><td>easeOutCubic</td><td>Shows where typing goes</td></tr><tr><td>Seat select</td><td>140 ms</td><td>easeOut</td><td>Confirms the choice</td></tr><tr><td>Favorite toggle</td><td>220 ms</td><td>easeOutCubic</td><td>Fill change plus 1.0 → 1.15 → 1.0 scale</td></tr><tr><td>Dialog in / out</td><td>220 / 160 ms</td><td>easeOutCubic / easeIn</td><td>Fade and 0.96 → 1 scale</td></tr><tr><td>Bottom sheet</td><td>280 ms</td><td>easeOutQuart</td><td>Slides from the edge it came from</td></tr><tr><td>Page push</td><td>300 ms</td><td>easeInOut</td><td>Fade plus 16 px slide</td></tr><tr><td>Skeleton</td><td>1400 ms loop</td><td>linear</td><td>Content is on its way</td></tr></table></div>
+<p class="cap">All motion is disabled or reduced to a fade when the system setting asks for reduced motion.</p>
+<div class="grid g2" style="margin-top:16px"><div class="panel"><h3 style="margin-top:0">Scrolling</h3><table><tr><td>Vertical</td><td>Clamping on Android, bouncing on iOS (platform default)</td></tr><tr><td>Carousels</td><td>Horizontal, 20 px leading padding, 12 px gap, snap to card, no vertical drift</td></tr><tr><td>App bar</td><td>Collapses on scroll; nav bar stays visible</td></tr><tr><td>Sticky</td><td>Date and showtime selectors stick below the app bar</td></tr><tr><td>Refresh</td><td>Pull on Home and Tickets, red indicator</td></tr><tr><td>Restore</td><td>Each tab keeps its position (IndexedStack)</td></tr></table></div>
+<div class="panel"><h3 style="margin-top:0">Responsive</h3><table><tr><td>Compact &lt; 360</td><td>16 margins, 2 poster columns, seat labels hidden except rows</td></tr><tr><td>Standard 360–399</td><td>20 margins, 2 columns</td></tr><tr><td>Large ≥ 400</td><td>3 columns, featured card up to 16:9 full width</td></tr><tr><td>Tablet / web</td><td>Content 560 px centered, hover states on, focus rings visible</td></tr></table></div></div>
+</section>
+
+<section id="rules">
+<h2>Brand, accessibility and rules</h2><div class="sub ar" lang="ar">الهوية والقواعد</div>
+<div class="grid g2">
+<div class="panel"><h3 style="margin-top:0">Brand voice</h3><p class="lead" style="margin:0">Calm, direct, a little theatrical. Say what happens: "Booking confirmed", not "Success!". Errors name the problem and the fix. Arabic copy is written, not translated.</p></div>
+<div class="panel"><h3 style="margin-top:0">Accessibility</h3><table><tr><td>Contrast</td><td>Body text 7:1 or better; small red text uses Red Text</td></tr><tr><td>Targets</td><td>48 × 48 minimum</td></tr><tr><td>Semantics</td><td>Every seat: row, number, type, state, price</td></tr><tr><td>State</td><td>Shape and mark, never color alone</td></tr><tr><td>Text scale</td><td>Layouts hold at 200%</td></tr><tr><td>Focus</td><td>2 px bone ring, 2 px offset</td></tr></table></div></div>
+<div class="dd panel" style="margin-top:16px"><div><h3>Do</h3><ul><li>Use tokens by name, never raw values</li><li>Keep one red element per screen as the focus</li><li>Let posters carry the color</li><li>Show a fallback for every image</li><li>Test every screen in LTR and RTL</li></ul></div>
+<div><h3>Don't</h3><ul><li>Stretch or square-crop posters</li><li>Add gradients, glows or glass for decoration</li><li>Use red for body text on black</li><li>Indicate state with color only</li><li>Round everything the same amount</li></ul></div></div>
+</section>
+</main>
+<div id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const say=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>t.classList.remove('on'),1400)};
+// colors
+[['Ink','#0B0809','App background'],['Charcoal','#151012','Inputs, panels'],['Surface','#1C1517','Cards'],['Elevated','#261C1F','Dialogs, sheets'],['Border','#3A2A2E','Dividers, outlines'],['Wine','#5A0F1E','Deep accent, offline'],['Burgundy','#7A1428','Pressed red'],['Cinema Red','#C8102E','Primary fills'],['Red Text','#E0334F','Small red text, links'],['Bone','#F2EBE3','Primary text'],['Sand','#B9ADA2','Secondary text'],['Ash','#8A7E76','Metadata, placeholder'],['Brass','#C9A66B','VIP, ratings'],['Success','#3FA37A','Confirmed'],['Warning','#D9A441','Attention'],['Error','#E5484D','Failure'],['Info','#5B8DB8','Neutral notice'],['Disabled','#5E544F','Disabled content']].forEach(([n,h,u])=>{const b=E('button','sw','<i style="background:'+h+'"></i><span><b>'+n+'</b><em class="mono">'+h+'</em><br><em>'+u+'</em></span>');b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(h);say('Copied '+h)};$('#swatches').append(b)});
+// type
+const T=[['Display Large','Fraunces',44,48,600,-.5,'Splash, onboarding','d'],['Display Medium','',36,40,600,-.3,'Movie title on details','d'],['Headline Large','',28,34,600,0,'Section titles','d'],['Headline Medium','',24,30,600,0,'Screen titles','d'],['Title Large','',20,26,600,0,'Dialog and card titles','f'],['Title Medium','',16,22,600,.1,'List item titles','f'],['Body Large','',16,24,400,0,'Synopsis','f'],['Body Medium','',14,20,400,0,'Default text','f'],['Body Small','',12,16,400,.1,'Metadata','f'],['Label Large','',14,20,600,.3,'Buttons','f'],['Label Medium','',12,16,600,.4,'Chips, field labels','f'],['Label Small','',11,14,600,.5,'Badges, nav labels','f'],['Caption','',11,14,400,.2,'Fine print','f'],['Numeric Price','',22,24,600,0,'Totals, tabular figures','f'],['Numeric Rating','',14,16,700,0,'Ratings, seat numbers','f']];
+$('#tt').innerHTML='<tr><th>Style</th><th>Spec</th><th>Sample</th><th>Use</th></tr>'+T.map(r=>'<tr><td>'+r[0]+'</td><td class="mono">'+(r[7]=='d'?'Cormorant / Amiri':'Plex Arabic')+' · '+r[2]+'/'+r[3]+' · w'+r[4]+' · '+r[5]+'</td><td style="font:'+r[4]+' '+r[2]+'px/'+r[3]+'px '+(r[7]=='d'?'var(--fd)':'var(--f)')+';letter-spacing:'+r[5]+'px;font-variant-numeric:tabular-nums;white-space:nowrap">'+(r[0].startsWith('Numeric')?'1,260 EGP · 8.1':'Nightfall <span class="ar" style="font-family:'+(r[7]=='d'?'Amiri':'var(--f)')+'">ليلة الغروب</span>')+'</td><td>'+r[6]+'</td></tr>').join('');
+// spacing
+[['4','xxs'],['8','xs'],['12','sm'],['16','md'],['20','lg'],['24','xl'],['32','2xl'],['40','3xl'],['56','4xl']].forEach(([v,n])=>$('#spc').append(E('div','sp','<span class="mono" style="width:70px">'+n+' · '+v+'</span><i style="width:'+v*3+'px"></i>')));
+// buttons
+const V=[['p','Primary'],['s','Secondary'],['o','Outlined'],['t','Text'],['d','Destructive']],S=[['','Default'],['pr','Pressed'],['fo','Focused'],['dz','Disabled'],['ld','Loading']];
+$('#bt').innerHTML='<tr><th></th>'+S.map(s=>'<th>'+s[1]+'</th>').join('')+'</tr>'+V.map(v=>'<tr><td>'+v[1]+'</td>'+S.map(s=>'<td><button class="btn '+v[0]+' '+(s[0]=='dz'?'':s[0])+'" '+(s[0]=='dz'?'disabled':'')+'>'+(s[0]=='ld'?'Loading':'Label')+'</button></td>').join('')+'</tr>').join('');
+// inputs
+const I=[['Default','','Name','Helper text',''],['Focused','fo','','Helper text',''],['Filled','','Mariam Hassan','',''],['Error','er','mariam@','Enter a full email, like name@example.com','er'],['Success','ok','mariam@example.com','Email looks good','ok'],['Disabled','dz','Locked','Can’t edit after booking',''],['Read-only','ro','Downtown · Hall 3','Set by your ticket',''],['Empty required','','','Required','']];
+I.forEach(i=>$('#ins').append(E('div','fld','<label>'+i[0]+'</label><div class="in '+i[1]+'"><input '+(i[1]=='dz'?'disabled':'')+(i[1]=='ro'?' readonly':'')+' placeholder="Placeholder" value="'+i[2]+'"></div><span class="hint '+i[4]+'">'+(i[4]=='er'?'⚠ ':i[4]=='ok'?'✓ ':'')+i[3]+'</span>')));
+for(let k=0;k<6;k++){const o=E('div','in','<input maxlength="1" inputmode="numeric" style="text-align:center;font-weight:600" aria-label="Digit '+(k+1)+'">');o.style.cssText='width:44px;padding:0;justify-content:center';o.firstElementChild.oninput=e=>{if(e.target.value&&o.nextElementSibling)o.nextElementSibling.firstElementChild.focus()};$('#otp').append(o)}
+// qr
+(function(){const q=$('#qr');let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;for(let y=0;y<15;y++)for(let x=0;x<15;x++){const f=(x<5&&y<5)||(x>9&&y<5)||(x<5&&y>9);const edge=f&&(x%10<1||x%10>3&&x%10<5||y%10<1||y%10>3&&y%10<5||(x%10==2&&y%10==2));q.append(E('i',(f?edge&&1:r()>.5)?'k':''))}})();
+// nav, seg, chips
+document.querySelectorAll('#nv a').forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelectorAll('#nv a').forEach(x=>x.removeAttribute('aria-current'));a.setAttribute('aria-current','page')});
+document.querySelectorAll('#seg button,.hero .seg button').forEach(b=>b.onclick=()=>{b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');if(b.dataset.dir)document.querySelectorAll('.demo').forEach(d=>d.dir=b.dataset.dir)});
+const chipRow=(id,a)=>a.forEach((t,i)=>{const c=E('button','chip',t);c.setAttribute('aria-pressed',i==0);c.onclick=()=>{$(id).querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));c.setAttribute('aria-pressed','true')};$(id).append(c)});
+chipRow('#dt',['Fri 20','Sat 21','Sun 22','Mon 23']);chipRow('#tm',['14:00','17:00','20:00','23:00']);
+let n=2;const q=$('#q');$('#m').onclick=()=>q.textContent=n=Math.max(1,n-1);$('#pl').onclick=()=>q.textContent=n=Math.min(6,n+1);
+// icons
+[['home','Home'],['search','Search'],['ticket','Ticket'],['user','Profile'],['heart','Favorite'],['bell','Alerts'],['clock','Duration'],['pin','Cinema'],['check','Done'],['warn','Warning'],['lock','Secure'],['trash','Cancel'],['star','Rating']].forEach(([i,l])=>$('#icl').append(E('div','','<svg class="ic"><use href="#i-'+i+'"/></svg>'+l)));
+// seats
+(function(){const R='ABCDEFGH',sel=new Set(),m=$('#map');const occ=(r,c)=>(r*7+c*3)%5==0&&!(r==6&&c<3);
+R.split('').forEach((L,r)=>{const row=E('div','rw','<b>'+L+'</b>');for(let c=1;c<=10;c++){if(c==6)row.append(E('span'));const id=L+c,vip=r>=6,o=occ(r,c),b=E('button','seat'+(vip?' vip':'')+(o?' occ':''),o?'✕':c);b.setAttribute('aria-label','Seat '+id+(vip?', VIP, 140 EGP':', 80 EGP')+(o?', taken':', available'));if(o)b.setAttribute('aria-disabled','true');
+b.onclick=()=>{if(o)return;if(sel.has(id)){sel.delete(id);b.classList.remove('sel');b.textContent=c}else{if(sel.size>=6){say('Up to 6 seats per booking');return}sel.add(id);b.classList.add('sel');b.textContent='✓'}b.setAttribute('aria-label','Seat '+id+(sel.has(id)?', selected':', available'));
+let t=0;sel.forEach(s=>t+=R.indexOf(s[0])>=6?140:80);$('#sl').textContent=sel.size?[...sel].sort().join(', '):'No seats selected';$('#tot').textContent=t+' EGP';$('#go').disabled=!sel.size};row.append(b)}row.append(E('b','',L));m.append(row)});})();
+</script>
+</body>
+</html>
