@@ -580,20 +580,28 @@ class _SearchScreenState extends State<SearchScreen> {
                         )
                       : LayoutBuilder(
                           builder: (context, constraints) {
-                            final columns = constraints.maxWidth >= 400 ? 3 : 2;
-                            return GridView.builder(
-                              controller: _scroll,
-                              key: const PageStorageKey('searchResults'),
-                              padding: const EdgeInsets.all(AppSpacing.lg),
-                              gridDelegate:
-                                  SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: columns,
-                                crossAxisSpacing: AppSpacing.sm,
-                                mainAxisSpacing: AppSpacing.md,
-                                childAspectRatio: .52,
+                            final gridWidth = constraints.maxWidth > 560
+                                ? 560.0
+                                : constraints.maxWidth;
+                            final columns = gridWidth >= 400 ? 3 : 2;
+                            return Center(
+                              child: SizedBox(
+                                width: gridWidth,
+                                child: GridView.builder(
+                                  controller: _scroll,
+                                  key: const PageStorageKey('searchResults'),
+                                  padding: const EdgeInsets.all(AppSpacing.lg),
+                                  gridDelegate:
+                                      SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: columns,
+                                    crossAxisSpacing: AppSpacing.sm,
+                                    mainAxisSpacing: AppSpacing.md,
+                                    childAspectRatio: .52,
+                                  ),
+                                  itemCount: p.results.length,
+                                  itemBuilder: (_, i) => PosterCard(p.results[i]),
+                                ),
                               ),
-                              itemCount: p.results.length,
-                              itemBuilder: (_, i) => PosterCard(p.results[i]),
                             );
                           },
                         ),
