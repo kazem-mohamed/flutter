@@ -10,12 +10,14 @@ import '../providers/app_providers.dart';
 import '../widgets/common.dart';
 import 'account_screens.dart';
 
+/// الهيكل الرئيسي الذي يجمع التبويبات الأربعة وشريط التنقل السفلي.
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
   @override
   State<MainShell> createState() => _MainShellState();
 }
 
+/// يحتفظ بالتبويب المفتوح ويحمّل بيانات المستخدم بعد الدخول.
 class _MainShellState extends State<MainShell> {
   int _tab = 0;
   @override
@@ -76,6 +78,7 @@ class _MainShellState extends State<MainShell> {
     );
   }
 
+  /// يرسم زر تبويب واحدًا مع تمييز التبويب النشط.
   Widget _navItem(BuildContext context, int index, String label,
       IconData inactiveIcon, IconData activeIcon) {
     final active = _tab == index;
@@ -110,6 +113,7 @@ class _MainShellState extends State<MainShell> {
   }
 }
 
+/// تعرض الأفلام الحالية والشائعة والقادمة في الصفحة الرئيسية.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
   @override
@@ -244,6 +248,7 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
+  /// يحد عرض أقسام الرئيسية على الشاشات الكبيرة.
   Widget _bounded(Widget child) => Align(
       alignment: Alignment.topCenter,
       heightFactor: 1,
@@ -251,6 +256,7 @@ class HomeScreen extends StatelessWidget {
           constraints: const BoxConstraints(maxWidth: 560),
           child: SizedBox(width: double.infinity, child: child)));
 
+  /// يرسم عنوان قسم الأفلام والوصف القصير تحته.
   Widget _sectionHeading(BuildContext context, String title, String caption) =>
       _bounded(Padding(
         padding: const EdgeInsetsDirectional.fromSTEB(
@@ -270,6 +276,7 @@ class HomeScreen extends StatelessWidget {
           ],
         ),
       ));
+  /// يعرض الأفلام المميزة في أعلى الصفحة.
   Widget _featuredSection(BuildContext context, MoviesProvider p) {
     if (p.nowLoading && p.nowPlaying.isEmpty) {
       return _bounded(const Padding(
@@ -371,6 +378,7 @@ class HomeScreen extends StatelessWidget {
     ));
   }
 
+  /// يعرض قائمة بوسترات يمكن تمريرها أفقيًا.
   Widget _horizontalSection(
     BuildContext context,
     List<Movie> list,
@@ -433,12 +441,14 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
+/// شاشة البحث عن الأفلام مع فلتر النوع والتقييم.
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
   @override
   State<SearchScreen> createState() => _SearchScreenState();
 }
 
+/// يدير نص البحث والتمرير وتحميل النتائج التالية.
 class _SearchScreenState extends State<SearchScreen> {
   final _query = TextEditingController(), _scroll = ScrollController();
   Timer? _debounce;
@@ -461,6 +471,7 @@ class _SearchScreenState extends State<SearchScreen> {
     super.dispose();
   }
 
+  /// يؤخر طلب البحث قليلًا حتى ينتهي المستخدم من الكتابة.
   void _onQuery(String value) {
     _debounce?.cancel();
     setState(() {});
@@ -580,6 +591,7 @@ class _SearchScreenState extends State<SearchScreen> {
                         )
                       : LayoutBuilder(
                           builder: (context, constraints) {
+                            // يحافظ على نفس عرض الفلاتر حتى لا تكبر البوسترات على الويب.
                             final gridWidth = constraints.maxWidth > 560
                                 ? 560.0
                                 : constraints.maxWidth;
@@ -616,6 +628,7 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 }
 
+/// شاشة تفاصيل فيلم واحد قبل بدء الحجز.
 class MovieDetailsScreen extends StatefulWidget {
   final int movieId;
   const MovieDetailsScreen(this.movieId, {super.key});
@@ -623,6 +636,7 @@ class MovieDetailsScreen extends StatefulWidget {
   State<MovieDetailsScreen> createState() => _MovieDetailsScreenState();
 }
 
+/// يحمّل تفاصيل الفيلم ويتيح إعادة المحاولة عند فشل الطلب.
 class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
   late Future<MovieDetails> _future;
   @override
@@ -631,6 +645,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
     _future = context.read<MoviesProvider>().details(widget.movieId);
   }
 
+  /// يعيد طلب التفاصيل بعد حدوث خطأ في الشبكة.
   void _retry() => setState(
         () => _future = context.read<MoviesProvider>().details(widget.movieId),
       );

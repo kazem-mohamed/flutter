@@ -10,6 +10,7 @@ import '../providers/app_providers.dart';
 import '../widgets/common.dart';
 import 'account_screens.dart';
 
+/// يتيح اختيار اليوم والسينما وموعد عرض الفيلم.
 class ShowtimesScreen extends StatelessWidget {
   const ShowtimesScreen({super.key});
   @override
@@ -146,6 +147,7 @@ class ShowtimesScreen extends StatelessWidget {
     );
   }
 
+  /// يعرض بيانات السينما والمواعيد المتاحة بها.
   Widget _cinemaCard(BuildContext context, Cinema cinema, BookingProvider p) =>
       Card(
         child: InkWell(
@@ -205,6 +207,7 @@ Widget _bookingMovieHeader(BuildContext context, Movie movie) => Row(
       ],
     );
 
+/// يعرض خريطة المقاعد وحالة كل مقعد قبل الانتقال للدفع.
 class SeatsScreen extends StatelessWidget {
   const SeatsScreen({super.key});
   @override
@@ -325,6 +328,7 @@ class SeatsScreen extends StatelessWidget {
     );
   }
 
+  /// يحوّل رقم الصف إلى حرفه الظاهر بجانب المقاعد.
   Widget _rowLabel(int row) => SizedBox(
         width: 22,
         child: Text(String.fromCharCode(65 + row),
@@ -332,6 +336,7 @@ class SeatsScreen extends StatelessWidget {
             style: const TextStyle(color: AppColors.ash, fontSize: 12)),
       );
 
+  /// يرسم المقعد حسب حالته: متاح أو مختار أو مشغول.
   Widget _seat(BuildContext context, BookingProvider p, int row, int col) {
     final seat = '${String.fromCharCode(65 + row)}${col + 1}';
     final vip = row >= 6;
@@ -418,6 +423,7 @@ class SeatsScreen extends StatelessWidget {
     );
   }
 
+  /// يشرح ألوان وأنماط المقاعد أسفل الخريطة.
   Widget _legend(
     BuildContext context,
     String label,
@@ -434,6 +440,7 @@ class SeatsScreen extends StatelessWidget {
       );
 }
 
+/// يرسم قوس الشاشة أمام صفوف المقاعد.
 class _ScreenArcPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
@@ -454,6 +461,7 @@ class _ScreenArcPainter extends CustomPainter {
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
+/// يرسم نمطًا للمقاعد غير المتاحة.
 class _SeatHatchPainter extends CustomPainter {
   final Color color;
   _SeatHatchPainter(this.color);
@@ -473,12 +481,14 @@ class _SeatHatchPainter extends CustomPainter {
       oldDelegate.color != color;
 }
 
+/// شاشة مراجعة الحجز وإدخال كود الخصم قبل التأكيد.
 class CheckoutScreen extends StatefulWidget {
   const CheckoutScreen({super.key});
   @override
   State<CheckoutScreen> createState() => _CheckoutScreenState();
 }
 
+/// يدير كود الخصم وخطوة تأكيد الحجز.
 class _CheckoutScreenState extends State<CheckoutScreen> {
   final _form = GlobalKey<FormState>();
   final _card = TextEditingController(), _name = TextEditingController();
@@ -494,6 +504,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     super.dispose();
   }
 
+  /// يحفظ التذكرة وينتقل لشاشة النجاح عند اكتمال الحجز.
   Future<void> _confirm() async {
     if (!_form.currentState!.validate()) return;
     final userId = context.read<AuthProvider>().user!.id;
@@ -727,6 +738,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         padding: const EdgeInsets.only(bottom: AppSpacing.xs),
         child: Text(text),
       );
+  /// يعرض بندًا من ملخص السعر مع إبراز الإجمالي.
   Widget _summaryRow(String label, String value, {bool strong = false}) =>
       Padding(
         padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
@@ -762,6 +774,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   }
 }
 
+/// تؤكد نجاح الحجز وتعرض رابط التذكرة الجديدة.
 class BookingSuccessScreen extends StatelessWidget {
   final String ticketId;
   const BookingSuccessScreen(this.ticketId, {super.key});

@@ -4,6 +4,7 @@ import '../core/constants.dart';
 import '../models/models.dart';
 import '../services/local_storage.dart';
 
+/// يحدد عمليات الحساب التي تستخدمها الواجهة دون ربطها بطريقة تخزين معينة.
 abstract class AuthRepository {
   Future<AppUser?> currentUser();
   Future<AppUser> register(String name, String email, String password);
@@ -12,6 +13,7 @@ abstract class AuthRepository {
   Future<void> logout();
 }
 
+/// ينفّذ تسجيل الدخول والحسابات محليًا لهذا النموذج من التطبيق.
 class MockAuthRepository implements AuthRepository {
   final LocalStorage storage;
   MockAuthRepository(this.storage);
@@ -20,6 +22,7 @@ class MockAuthRepository implements AuthRepository {
   Future<void> _save(List<AppUser> users) =>
       storage.writeList('users', users.map((u) => u.toJson()).toList());
   @override
+  /// يسترجع الحساب الذي سجّل دخوله آخر مرة.
   Future<AppUser?> currentUser() async {
     final id = await storage.readString('current_user_id');
     if (id == null) return null;
@@ -31,6 +34,7 @@ class MockAuthRepository implements AuthRepository {
   }
 
   @override
+  /// ينشئ حسابًا محليًا ويمنع تكرار الإيميل.
   Future<AppUser> register(String name, String email, String password) async {
     final users = await _users();
     final normalized = email.trim().toLowerCase();
@@ -50,6 +54,7 @@ class MockAuthRepository implements AuthRepository {
   }
 
   @override
+  /// يطابق بيانات الدخول مع الحسابات المحلية.
   Future<AppUser> login(String email, String password) async {
     for (final user in await _users()) {
       if (user.email == email.trim().toLowerCase() &&
@@ -62,6 +67,7 @@ class MockAuthRepository implements AuthRepository {
   }
 
   @override
+  /// يحدّث اسم الحساب مع الاحتفاظ بباقي بياناته.
   Future<AppUser> updateName(AppUser user, String name) async {
     final users = await _users();
     final updated = user.copyWith(name: name.trim());
@@ -70,9 +76,11 @@ class MockAuthRepository implements AuthRepository {
   }
 
   @override
+  /// ينهي الجلسة الحالية دون حذف الحساب.
   Future<void> logout() => storage.remove('current_user_id');
 }
 
+/// يحدد عمليات السينما والمواعيد والمقاعد والتذاكر.
 abstract class BookingRepository {
   List<Cinema> getCinemas();
   List<Showtime> getShowtimes(int movieId, String cinemaId, DateTime date);
@@ -82,6 +90,7 @@ abstract class BookingRepository {
   Future<Ticket> cancelBooking(String ticketId, String userId);
 }
 
+/// ينفّذ حجوزات تجريبية محفوظة على الجهاز.
 class MockBookingRepository implements BookingRepository {
   final LocalStorage storage;
   MockBookingRepository(this.storage);
@@ -93,6 +102,7 @@ class MockBookingRepository implements BookingRepository {
   @override
   List<Cinema> getCinemas() => cinemas;
   @override
+  /// ينشئ مواعيد ثابتة لليوم ويستبعد المواعيد التي انتهت.
   List<Showtime> getShowtimes(int movieId, String cinemaId, DateTime date) {
     final day = DateTime(date.year, date.month, date.day);
     return [14, 17, 20, 23]
@@ -113,6 +123,7 @@ class MockBookingRepository implements BookingRepository {
       (await storage.readList('ticket_user_ids'))
           .map((entry) => entry['id'] as String)
           .toList();
+  /// يجمع تذاكر كل المستخدمين لمعرفة المقاعد المشغولة.
   Future<List<Ticket>> _allTickets() async {
     final result = <Ticket>[];
     for (final userId in await _ticketUserIds()) {
@@ -121,6 +132,7 @@ class MockBookingRepository implements BookingRepository {
     return result;
   }
 
+  /// يحفظ تذاكر المستخدم ويسجّل معرفه في قائمة المستخدمين أصحاب التذاكر.
   Future<void> _saveUserTickets(String userId, List<Ticket> tickets) async {
     final ids = await _ticketUserIds();
     if (!ids.contains(userId)) {
@@ -133,6 +145,7 @@ class MockBookingRepository implements BookingRepository {
   }
 
   @override
+  /// يجمع المقاعد التجريبية المشغولة مع المقاعد المحجوزة فعلًا لهذا العرض.
   Future<Set<String>> getBookedSeats(String showtimeId) async {
     final seed = showtimeId.codeUnits.fold<int>(0, (a, b) => a * 31 + b);
     final random = Random(seed);
@@ -152,6 +165,7 @@ class MockBookingRepository implements BookingRepository {
   }
 
   @override
+  /// يتحقق من المقاعد والموعد قبل حفظ التذكرة.
   Future<Ticket> createBooking(Ticket ticket) async {
     if (ticket.seats.isEmpty ||
         ticket.seats.length > AppConstants.maxSeats ||
@@ -174,10 +188,12 @@ class MockBookingRepository implements BookingRepository {
   }
 
   @override
+  /// يعرض تذاكر المستخدم من الأحدث إلى الأقدم.
   Future<List<Ticket>> getMyTickets(String userId) async =>
       (await storage.readList('tickets_$userId')).map(Ticket.fromJson).toList()
         ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
   @override
+  /// يلغي تذكرة المستخدم إذا كان الوقت المتبقي يسمح بذلك.
   Future<Ticket> cancelBooking(String ticketId, String userId) async {
     final tickets = await getMyTickets(userId);
     final index = tickets.indexWhere(
@@ -194,21 +210,25 @@ class MockBookingRepository implements BookingRepository {
   }
 }
 
+/// يحدد عمليات قراءة الإشعارات وحفظها.
 abstract class NotificationsRepository {
   Future<List<AppNotice>> getAll(String userId);
   Future<void> add(AppNotice notice);
   Future<void> replace(String userId, List<AppNotice> notices);
 }
 
+/// يحفظ إشعارات كل مستخدم في التخزين المحلي.
 class LocalNotificationsRepository implements NotificationsRepository {
   final LocalStorage storage;
   LocalNotificationsRepository(this.storage);
   String _key(String userId) => 'notifications_$userId';
   @override
+  /// يعيد إشعارات المستخدم مرتبة من الأحدث.
   Future<List<AppNotice>> getAll(String userId) async =>
       (await storage.readList(_key(userId))).map(AppNotice.fromJson).toList()
         ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
   @override
+  /// يضيف إشعارًا جديدًا في بداية القائمة.
   Future<void> add(AppNotice notice) async {
     final notices = await getAll(notice.userId);
     notices.insert(0, notice);
@@ -216,6 +236,7 @@ class LocalNotificationsRepository implements NotificationsRepository {
   }
 
   @override
+  /// يحفظ القائمة بعد تعديل حالة قراءة الإشعارات.
   Future<void> replace(String userId, List<AppNotice> notices) =>
       storage.writeList(_key(userId), notices.map((n) => n.toJson()).toList());
 }

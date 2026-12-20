@@ -1,3 +1,4 @@
+/// قيم الحجز الثابتة مثل الأسعار والحد الأقصى للمقاعد.
 class AppConstants {
   static const maxSeats = 6;
   static const regularSeatPrice = 80.0;
@@ -6,12 +7,14 @@ class AppConstants {
   static const promoCode = 'CUE10';
   static const cancelWindow = Duration(hours: 2);
   static const currency = 'ج.م';
+  /// يحدد سعر المقعد حسب صفه؛ الصفان G وH من فئة VIP.
   static double priceForSeat(String seat) =>
       seat.startsWith('G') || seat.startsWith('H')
           ? vipSeatPrice
           : regularSeatPrice;
 }
 
+/// أسماء المسارات المستخدمة لفتح شاشات التطبيق.
 class AppRoutes {
   static const login = '/login';
   static const register = '/register';

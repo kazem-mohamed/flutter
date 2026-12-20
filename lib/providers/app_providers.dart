@@ -8,18 +8,21 @@ import '../repositories/repositories.dart';
 import '../services/local_storage.dart';
 import '../services/tmdb_service.dart';
 
+/// يحوّل أخطاء الخدمات إلى رسالة قصيرة للواجهة.
 String readableError(Object e) => e is StateError
     ? e.message.toString()
     : e is TmdbException
         ? e.message
         : 'حصلت مشكلة. حاول تاني.';
 
+/// يحتفظ بالمستخدم الحالي وحالة تسجيل الدخول التي تراقبها الشاشات.
 class AuthProvider extends ChangeNotifier {
   final AuthRepository repository;
   AuthProvider(this.repository);
   AppUser? user;
   bool ready = false, loading = false;
   String? error;
+  /// يفحص الجلسة المحفوظة أثناء شاشة البداية.
   Future<void> checkAuth() async {
     final started = DateTime.now();
     try {
@@ -34,6 +37,7 @@ class AuthProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// يسجّل الدخول ويحدّث حالة التحميل والخطأ.
   Future<bool> login(String email, String password) async {
     loading = true;
     error = null;
@@ -50,6 +54,7 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
+  /// ينشئ الحساب ويجعل المستخدم الجديد هو المستخدم الحالي.
   Future<bool> register(String name, String email, String password) async {
     loading = true;
     error = null;
@@ -66,6 +71,7 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
+  /// يحدّث الاسم المعروض في الملف الشخصي.
   Future<bool> updateName(String name) async {
     if (user == null) return false;
     loading = true;
@@ -83,6 +89,7 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
+  /// ينهي الجلسة ويمسح المستخدم من حالة الواجهة.
   Future<void> logout() async {
     await repository.logout();
     user = null;
@@ -91,6 +98,7 @@ class AuthProvider extends ChangeNotifier {
   }
 }
 
+/// يدير قوائم الأفلام والبحث والفلاتر وتحميل الصفحات التالية.
 class MoviesProvider extends ChangeNotifier {
   final TmdbService service;
   MoviesProvider(this.service);
@@ -105,6 +113,7 @@ class MoviesProvider extends ChangeNotifier {
   double minRating = 0;
   int _page = 1, _searchRevision = 0;
   bool hasMore = true;
+  /// يحمّل أقسام الرئيسية والأنواع بالتوازي.
   Future<void> loadHome() async {
     nowLoading = popularLoading = upcomingLoading = true;
     nowError = popularError = upcomingError = null;
@@ -150,6 +159,7 @@ class MoviesProvider extends ChangeNotifier {
     }
   }
 
+  /// يحمّل أسماء الأنواع مرة واحدة لاستخدامها في الفلاتر.
   Future<void> loadGenres() async {
     if (genres.isNotEmpty) return;
     try {
@@ -160,21 +170,25 @@ class MoviesProvider extends ChangeNotifier {
     }
   }
 
+  /// يعيد البحث بعد تغيير النص.
   Future<void> setQuery(String value) async {
     query = value.trim();
     await search();
   }
 
+  /// يعيد البحث بعد اختيار نوع الفيلم.
   Future<void> setGenre(int? value) async {
     genreId = value;
     await search();
   }
 
+  /// يعيد البحث بعد تغيير الحد الأدنى للتقييم.
   Future<void> setMinRating(double value) async {
     minRating = value;
     await search();
   }
 
+  /// يعيد كل فلاتر البحث لقيمها الافتراضية.
   Future<void> clearFilters() async {
     query = '';
     genreId = null;
@@ -185,6 +199,7 @@ class MoviesProvider extends ChangeNotifier {
   bool _matches(Movie m) =>
       (genreId == null || m.genreIds.contains(genreId)) &&
       m.rating >= minRating;
+  /// يجلب النتائج ويهمل رد أي طلب قديم بعد بدء بحث أحدث.
   Future<void> search() async {
     final revision = ++_searchRevision;
     _page = 1;
@@ -209,6 +224,7 @@ class MoviesProvider extends ChangeNotifier {
     }
   }
 
+  /// يجلب الصفحة التالية عند الاقتراب من نهاية النتائج ويمنع التكرار.
   Future<void> loadMore() async {
     if (!hasMore || searchLoading || searchMoreLoading) return;
     searchMoreLoading = true;
@@ -237,12 +253,14 @@ class MoviesProvider extends ChangeNotifier {
   }
 }
 
+/// يدير قائمة الأفلام المفضلة الخاصة بالمستخدم الحالي.
 class FavoritesProvider extends ChangeNotifier {
   final LocalStorage storage;
   FavoritesProvider(this.storage);
   String? _userId;
   List<Movie> movies = [];
   bool contains(int id) => movies.any((m) => m.id == id);
+  /// يسترجع المفضلة المحفوظة لهذا المستخدم.
   Future<void> load(String userId) async {
     _userId = userId;
     movies = (await storage.readList('favorites_$userId'))
@@ -251,6 +269,7 @@ class FavoritesProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// يضيف الفيلم للمفضلة أو يحذفه منها ثم يحفظ التغيير.
   Future<void> toggle(Movie movie) async {
     if (_userId == null) return;
     if (contains(movie.id)) {
@@ -272,6 +291,7 @@ class FavoritesProvider extends ChangeNotifier {
   }
 }
 
+/// يحتفظ بخيارات الحجز المؤقتة من اختيار الفيلم حتى التأكيد.
 class BookingProvider extends ChangeNotifier {
   final BookingRepository repository;
   BookingProvider(this.repository);
@@ -292,6 +312,7 @@ class BookingProvider extends ChangeNotifier {
   double get bookingFee => selected.isEmpty ? 0 : AppConstants.bookingFee;
   double get discount => promoApplied ? (subtotal + bookingFee) * .1 : 0;
   double get total => subtotal + bookingFee - discount;
+  /// يبدأ حجزًا جديدًا ويمسح اختيارات الحجز السابق.
   void start(Movie value) {
     movie = value;
     date = null;
@@ -304,6 +325,7 @@ class BookingProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// يغير اليوم ويلغي الموعد والمقاعد المختارة سابقًا.
   void selectDate(DateTime value) {
     date = value;
     showtime = null;
@@ -312,6 +334,7 @@ class BookingProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// يغير السينما ويعيد اختيار العرض والمقاعد.
   void selectCinema(Cinema value) {
     cinema = value;
     showtime = null;
@@ -320,6 +343,7 @@ class BookingProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// يحمّل المقاعد المشغولة بعد اختيار موعد العرض.
   Future<void> selectShowtime(Showtime value) async {
     showtime = value;
     selected = {};
@@ -337,6 +361,7 @@ class BookingProvider extends ChangeNotifier {
     }
   }
 
+  /// يختار أو يلغي مقعدًا مع احترام الحد الأقصى والمقاعد المشغولة.
   bool toggleSeat(String seat) {
     if (showtime == null ||
         loadingSeats ||
@@ -356,12 +381,14 @@ class BookingProvider extends ChangeNotifier {
     return true;
   }
 
+  /// يتحقق من كود الخصم ويحدّث الإجمالي.
   bool applyPromo(String code) {
     promoApplied = code.trim().toUpperCase() == AppConstants.promoCode;
     notifyListeners();
     return promoApplied;
   }
 
+  /// ينشئ التذكرة ويحفظها، ثم يعيد تحميل المقاعد إذا فشل الحجز.
   Future<Ticket?> confirm(String userId) async {
     if (movie == null ||
         cinema == null ||
@@ -424,6 +451,7 @@ class BookingProvider extends ChangeNotifier {
   }
 }
 
+/// يحمّل تذاكر المستخدم ويتيح إلغاء المؤهل منها.
 class TicketsProvider extends ChangeNotifier {
   final BookingRepository repository;
   TicketsProvider(this.repository);
@@ -437,6 +465,7 @@ class TicketsProvider extends ChangeNotifier {
     return null;
   }
 
+  /// يسترجع التذاكر المحفوظة للمستخدم.
   Future<void> load(String userId) async {
     loading = true;
     error = null;
@@ -451,6 +480,7 @@ class TicketsProvider extends ChangeNotifier {
     }
   }
 
+  /// يلغي التذكرة ثم يحدّث القائمة المعروضة.
   Future<bool> cancel(String ticketId, String userId) async {
     try {
       await repository.cancelBooking(ticketId, userId);
@@ -470,6 +500,7 @@ class TicketsProvider extends ChangeNotifier {
   }
 }
 
+/// يدير إشعارات المستخدم وعدد غير المقروء منها.
 class NotificationsProvider extends ChangeNotifier {
   final NotificationsRepository repository;
   NotificationsProvider(this.repository);
@@ -499,6 +530,7 @@ class NotificationsProvider extends ChangeNotifier {
     await load(userId);
   }
 
+  /// يعلّم إشعارًا واحدًا كمقروء ويحفظ الحالة.
   Future<void> markRead(String id) async {
     if (_userId == null) return;
     notices =
@@ -507,6 +539,7 @@ class NotificationsProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// يعلّم كل الإشعارات كمقروءة.
   Future<void> markAllRead() async {
     if (_userId == null) return;
     notices = notices.map((n) => n.copyWith(isRead: true)).toList();
@@ -514,6 +547,7 @@ class NotificationsProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// يمسح إشعارات المستخدم من القائمة المحلية.
   Future<void> clearAll() async {
     if (_userId == null) return;
     notices = [];
@@ -528,6 +562,7 @@ class NotificationsProvider extends ChangeNotifier {
   }
 }
 
+/// يحفظ اختيار الوضع الفاتح أو الداكن ويطبقه على التطبيق.
 class ThemeProvider extends ChangeNotifier {
   final LocalStorage storage;
   ThemeProvider(this.storage);

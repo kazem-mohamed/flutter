@@ -1,5 +1,6 @@
 import '../core/constants.dart';
 
+/// بيانات الفيلم الأساسية القادمة من TMDB والمستخدمة في القوائم.
 class Movie {
   final int id;
   final String title, overview, posterPath, backdropPath, releaseDate;
@@ -15,6 +16,7 @@ class Movie {
     required this.rating,
     required this.genreIds,
   });
+  /// يحوّل رد TMDB إلى فيلم مع قيم افتراضية للحقول الناقصة.
   factory Movie.fromJson(Map<String, dynamic> j) => Movie(
         id: (j['id'] as num?)?.toInt() ?? 0,
         title: (j['title'] ?? '') as String,
@@ -27,6 +29,7 @@ class Movie {
             .map((e) => (e as num).toInt())
             .toList(),
       );
+  /// يحوّل الفيلم إلى بيانات قابلة للحفظ محليًا.
   Map<String, dynamic> toJson() => {
         'id': id,
         'title': title,
@@ -39,6 +42,7 @@ class Movie {
       };
 }
 
+/// نوع الفيلم كما يظهر في الفلاتر والتفاصيل.
 class Genre {
   final int id;
   final String name;
@@ -47,6 +51,7 @@ class Genre {
       Genre((j['id'] as num).toInt(), j['name'] as String);
 }
 
+/// اسم الممثل ودوره وصورته في صفحة تفاصيل الفيلم.
 class CastMember {
   final String name, character, profilePath;
   const CastMember(this.name, this.character, this.profilePath);
@@ -57,6 +62,7 @@ class CastMember {
       );
 }
 
+/// يجمع الفيلم ومدته وأنواعه وممثليه ورابط الإعلان.
 class MovieDetails {
   final Movie movie;
   final int runtime;
@@ -72,6 +78,7 @@ class MovieDetails {
   );
 }
 
+/// حساب المستخدم المحلي وبيانات تسجيل دخوله.
 class AppUser {
   final String id, name, email, password;
   const AppUser(this.id, this.name, this.email, this.password);
@@ -87,15 +94,18 @@ class AppUser {
         'email': email,
         'password': password,
       };
+  /// ينشئ نسخة باسم جديد عند تعديل الملف الشخصي.
   AppUser copyWith({String? name}) =>
       AppUser(id, name ?? this.name, email, password);
 }
 
+/// بيانات السينما والقاعة المتاحة للحجز.
 class Cinema {
   final String id, name, location, hall;
   const Cinema(this.id, this.name, this.location, this.hall);
 }
 
+/// موعد عرض فيلم داخل سينما معينة.
 class Showtime {
   final String id, cinemaId;
   final int movieId;
@@ -103,8 +113,10 @@ class Showtime {
   const Showtime(this.id, this.cinemaId, this.movieId, this.dateTime);
 }
 
+/// الحالات الممكنة للتذكرة بعد الحجز.
 enum TicketStatus { active, cancelled }
 
+/// بيانات التذكرة المحفوظة بعد إتمام الحجز.
 class Ticket {
   final String id, userId, code, movieTitle, posterPath, cinemaName, showtimeId;
   final int movieId;
@@ -127,9 +139,11 @@ class Ticket {
     required this.total,
     this.status = TicketStatus.active,
   });
+  /// يسمح بالإلغاء فقط قبل موعد العرض بفترة الإلغاء المحددة.
   bool get canCancel =>
       status == TicketStatus.active &&
       showtime.difference(DateTime.now()) >= AppConstants.cancelWindow;
+  /// ينشئ نسخة من التذكرة بحالة جديدة عند الإلغاء.
   Ticket copyWith({TicketStatus? status}) => Ticket(
         id: id,
         userId: userId,
@@ -145,6 +159,7 @@ class Ticket {
         total: total,
         status: status ?? this.status,
       );
+  /// يعيد بناء التذكرة من التخزين المحلي.
   factory Ticket.fromJson(Map<String, dynamic> j) => Ticket(
         id: j['id'] as String,
         userId: j['userId'] as String,
@@ -160,6 +175,7 @@ class Ticket {
         total: (j['total'] as num).toDouble(),
         status: TicketStatus.values.byName(j['status'] as String),
       );
+  /// يجهّز التذكرة للحفظ المحلي بصيغة JSON.
   Map<String, dynamic> toJson() => {
         'id': id,
         'userId': userId,
@@ -177,6 +193,7 @@ class Ticket {
       };
 }
 
+/// إشعار مرتبط بالمستخدم، وقد يشير إلى تذكرة معينة.
 class AppNotice {
   final String id, userId, title, body;
   final String? ticketId;
@@ -191,6 +208,7 @@ class AppNotice {
     this.isRead,
     this.ticketId,
   );
+  /// ينشئ نسخة بعد تحديث حالة قراءة الإشعار.
   AppNotice copyWith({bool? isRead}) => AppNotice(
         id,
         userId,

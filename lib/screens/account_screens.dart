@@ -10,6 +10,7 @@ import '../models/models.dart';
 import '../providers/app_providers.dart';
 import '../widgets/common.dart';
 
+/// تعرض تذاكر المستخدم وتفصل السارية عن الملغاة.
 class TicketsScreen extends StatelessWidget {
   const TicketsScreen({super.key});
   @override
@@ -94,6 +95,7 @@ class TicketsScreen extends StatelessWidget {
     );
   }
 
+  /// يبني قائمة التذاكر أو رسالة مناسبة عند خلوها.
   Widget _ticketList(BuildContext context, List<Ticket> list, String? userId) {
     if (list.isEmpty) {
       return StatusView(
@@ -120,6 +122,7 @@ class TicketsScreen extends StatelessWidget {
   }
 }
 
+/// نسخة مستقلة من صفحة التذاكر يمكن فتحها من خارج التبويبات.
 class TicketsPage extends StatelessWidget {
   const TicketsPage({super.key});
   @override
@@ -129,6 +132,7 @@ class TicketsPage extends StatelessWidget {
       );
 }
 
+/// بطاقة مختصرة تعرض بيانات التذكرة وتفتح تفاصيلها.
 class TicketCard extends StatelessWidget {
   final Ticket ticket;
   const TicketCard(this.ticket, {super.key});
@@ -211,6 +215,7 @@ class TicketCard extends StatelessWidget {
       );
 }
 
+/// تعرض كود التذكرة وبيانات الفيلم والمقاعد وخيار الإلغاء.
 class TicketDetailsScreen extends StatelessWidget {
   final String ticketId;
   const TicketDetailsScreen(this.ticketId, {super.key});
@@ -339,6 +344,7 @@ class TicketDetailsScreen extends StatelessWidget {
     );
   }
 
+  /// يعرض صفًا واحدًا من تفاصيل التذكرة.
   Widget _info(BuildContext context, String label, String value) => Padding(
         padding: const EdgeInsets.only(bottom: AppSpacing.md),
         child: Row(
@@ -355,6 +361,7 @@ class TicketDetailsScreen extends StatelessWidget {
           ],
         ),
       );
+  /// يؤكد رغبة المستخدم ثم يلغي التذكرة إذا كانت مؤهلة.
   Future<void> _cancel(BuildContext context, Ticket ticket) async {
     final confirmed = await showDialog<bool>(
       context: context,
@@ -395,6 +402,7 @@ class TicketDetailsScreen extends StatelessWidget {
   }
 }
 
+/// تعرض الأفلام التي أضافها المستخدم إلى المفضلة.
 class FavoritesScreen extends StatelessWidget {
   const FavoritesScreen({super.key});
   @override
@@ -425,6 +433,7 @@ class FavoritesScreen extends StatelessWidget {
   }
 }
 
+/// تعرض الإشعارات وتتيح تعليمها كمقروءة.
 class NotificationsScreen extends StatelessWidget {
   const NotificationsScreen({super.key});
   @override
@@ -515,6 +524,7 @@ class NotificationsScreen extends StatelessWidget {
   }
 }
 
+/// تعرض بيانات الحساب وروابط التذاكر والمفضلة والإعدادات.
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
   @override
@@ -596,6 +606,7 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
+  /// يرسم صفًا قابلًا للضغط داخل قائمة الحساب.
   Widget _profileTile(
     BuildContext context,
     IconData icon,
@@ -616,6 +627,7 @@ class ProfileScreen extends StatelessWidget {
           ),
         ),
       );
+  /// يؤكد الخروج ثم يمسح بيانات الجلسة من حالة التطبيق.
   Future<void> _logout(BuildContext context) async {
     final confirmed = await showDialog<bool>(
       context: context,
@@ -645,6 +657,7 @@ class ProfileScreen extends StatelessWidget {
   }
 }
 
+/// تعرض إعدادات المظهر والتحويل بين الوضعين الفاتح والداكن.
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
   @override
@@ -683,12 +696,14 @@ class SettingsScreen extends StatelessWidget {
   }
 }
 
+/// نموذج تعديل اسم المستخدم المعروض.
 class EditProfileScreen extends StatefulWidget {
   const EditProfileScreen({super.key});
   @override
   State<EditProfileScreen> createState() => _EditProfileScreenState();
 }
 
+/// يملأ الاسم الحالي ويحفظ الاسم الجديد بعد التحقق منه.
 class _EditProfileScreenState extends State<EditProfileScreen> {
   late final TextEditingController _name;
   final _form = GlobalKey<FormState>();

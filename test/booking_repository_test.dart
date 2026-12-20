@@ -5,9 +5,11 @@ import 'package:cue/repositories/repositories.dart';
 import 'package:cue/services/local_storage.dart';
 import 'package:cue/providers/app_providers.dart';
 
+/// يتحقق من حساب الأسعار وصحة الحجز وقواعد الإلغاء.
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
+  // يتأكد أن الأسعار والرسوم والخصم توافق القيم المعروضة في الدفع.
   test('brand sheet seat prices, fee and CUE10 match checkout', () async {
     final booking = BookingProvider(MockBookingRepository(LocalStorage()));
     booking.start(const Movie(
@@ -28,7 +30,7 @@ void main() {
     for (final seat in seats) {
       if (!booking.booked.contains(seat)) booking.toggleSeat(seat);
     }
-    // Seeded occupied seats can vary by showtime; use the first two free VIP seats.
+    // المقاعد المشغولة تختلف حسب العرض، لذا نختار أول مقعدين VIP متاحين.
     if (booking.selected.length < 2) {
       for (final seat in ['G3', 'G4', 'G5', 'H1', 'H2', 'H3']) {
         if (!booking.booked.contains(seat) && booking.selected.length < 2) {
@@ -44,6 +46,7 @@ void main() {
     expect(booking.total, 261);
   });
 
+  // يمنع حجز المقعد مرتين ويعيد إتاحته بعد إلغاء التذكرة.
   test('booking blocks duplicate seat and cancellation releases it', () async {
     final repo = MockBookingRepository(LocalStorage());
     final at = DateTime.now().add(const Duration(days: 1));
@@ -79,6 +82,7 @@ void main() {
     expect((await repo.getMyTickets('user2')), isEmpty);
   });
 
+  // يمنع الإلغاء خلال آخر ساعتين قبل العرض.
   test('ticket inside two-hour window cannot be cancelled', () async {
     final ticket = Ticket(
       id: '1',

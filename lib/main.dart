@@ -15,6 +15,7 @@ import 'screens/account_screens.dart';
 import 'services/local_storage.dart';
 import 'services/tmdb_service.dart';
 
+/// يجهّز إعدادات التطبيق والخدمات قبل عرض أول شاشة.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting('ar_EG');
@@ -23,6 +24,7 @@ Future<void> main() async {
   final auth = MockAuthRepository(storage);
   final booking = MockBookingRepository(storage);
   final notices = LocalNotificationsRepository(storage);
+  // يوفّر حالة كل جزء من التطبيق للشاشات التي تحتاجها.
   runApp(
     MultiProvider(
       providers: [
@@ -39,6 +41,7 @@ Future<void> main() async {
   );
 }
 
+/// يضبط اللغة والثيم والتنقل بين شاشات التطبيق.
 class CueApp extends StatelessWidget {
   const CueApp({super.key});
   @override
@@ -60,6 +63,7 @@ class CueApp extends StatelessWidget {
           child: child ?? const SizedBox(),
         ),
         home: const AuthGate(),
+        // يحوّل اسم المسار إلى الشاشة المناسبة ويمرّر بياناتها عند الحاجة.
         onGenerateRoute: (settings) {
           final Widget page = switch (settings.name) {
             AppRoutes.login => const AuthScreen(),

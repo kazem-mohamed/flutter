@@ -3,6 +3,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 import '../models/models.dart';
 
+/// يجلب الأفلام وتفاصيلها من TMDB ويحوّل الرد إلى موديلات التطبيق.
 class TmdbService {
   static const imageBase = 'https://image.tmdb.org/t/p/';
   final Dio _dio;
@@ -20,9 +21,11 @@ class TmdbService {
           ),
         );
 
+  /// يبني رابط صورة TMDB بالحجم المطلوب.
   static String? image(String path, {String size = 'w342'}) =>
       path.isEmpty ? null : '$imageBase$size$path';
 
+  /// ينفّذ طلب GET ويحوّل أخطاء الشبكة إلى رسالة واضحة للمستخدم.
   Future<Map<String, dynamic>> _get(
     String path, [
     Map<String, dynamic>? params,
@@ -43,17 +46,22 @@ class TmdbService {
     }
   }
 
+  /// يحوّل نتائج TMDB إلى قائمة أفلام صالحة للعرض.
   List<Movie> _results(Map<String, dynamic> j) => (j['results'] as List? ?? [])
       .map((e) => Movie.fromJson(Map<String, dynamic>.from(e as Map)))
       .where((m) => m.id != 0)
       .toList();
 
+  /// يجلب الأفلام المعروضة الآن.
   Future<List<Movie>> nowPlaying([int page = 1]) async =>
       _results(await _get('/movie/now_playing', {'page': page}));
+  /// يجلب الأفلام الأكثر شعبية.
   Future<List<Movie>> popular([int page = 1]) async =>
       _results(await _get('/movie/popular', {'page': page}));
+  /// يجلب الأفلام القادمة.
   Future<List<Movie>> upcoming([int page = 1]) async =>
       _results(await _get('/movie/upcoming', {'page': page}));
+  /// يبحث عن فيلم بالاسم ويستبعد المحتوى المخصص للبالغين.
   Future<List<Movie>> search(String query, [int page = 1]) async => _results(
         await _get('/search/movie', {
           'query': query,
@@ -61,6 +69,7 @@ class TmdbService {
           'include_adult': false,
         }),
       );
+  /// يعرض أفلامًا حسب النوع والحد الأدنى للتقييم.
   Future<List<Movie>> discover({
     int? genreId,
     double? minRating,
@@ -75,6 +84,7 @@ class TmdbService {
           if (minRating != null && minRating > 0) 'vote_average.gte': minRating,
         }),
       );
+  /// يجلب أنواع الأفلام المتاحة للفلاتر.
   Future<List<Genre>> genres() async {
     final j = await _get('/genre/movie/list');
     return (j['genres'] as List? ?? [])
@@ -82,6 +92,7 @@ class TmdbService {
         .toList();
   }
 
+  /// يجمع بيانات الفيلم والممثلين والإعلان في طلب واحد.
   Future<MovieDetails> details(int movieId) async {
     final j = await _get('/movie/$movieId', {
       'append_to_response': 'credits,videos',
@@ -99,6 +110,7 @@ class TmdbService {
         .map((e) => CastMember.fromJson(Map<String, dynamic>.from(e as Map)))
         .toList();
     final videos = ((j['videos'] as Map?)?['results'] as List? ?? []);
+    // يختار أول إعلان رسمي متاح على YouTube.
     String? trailer;
     for (final video in videos) {
       if (video is Map &&
@@ -118,6 +130,7 @@ class TmdbService {
   }
 }
 
+/// خطأ مخصص لعرض رسالة مفهومة عند فشل طلب TMDB.
 class TmdbException implements Exception {
   final String message;
   const TmdbException(this.message);

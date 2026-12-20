@@ -5,9 +5,11 @@ import 'package:cue/services/local_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+/// يتحقق من عزل بيانات المستخدمين وحد المقاعد في الحجز.
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
+  // يثبت حفظ الحساب ومنع الإيميل المكرر وفصل المفضلة بين الحسابات.
   test(
       'registration persists, duplicate email is blocked, favorites are isolated',
       () async {
@@ -41,6 +43,7 @@ void main() {
     expect(favorites.contains(42), isTrue);
   });
 
+  // يرفض اختيار مقعد سابع بعد الوصول للحد المسموح.
   test('booking provider rejects a seventh seat', () async {
     final repository = MockBookingRepository(LocalStorage());
     final booking = BookingProvider(repository);

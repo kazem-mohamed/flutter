@@ -11,6 +11,7 @@ import '../models/models.dart';
 import '../providers/app_providers.dart';
 import '../services/tmdb_service.dart';
 
+/// يوسّط محتوى الصفحة ويحد عرضه على الشاشات الكبيرة.
 class PageFrame extends StatelessWidget {
   final Widget child;
   final EdgeInsetsGeometry padding;
@@ -35,6 +36,7 @@ class PageFrame extends StatelessWidget {
       );
 }
 
+/// زر أساسي يعرض حالة التحميل وأيقونة اختيارية.
 class PrimaryButton extends StatefulWidget {
   final String label;
   final VoidCallback? onPressed;
@@ -52,6 +54,7 @@ class PrimaryButton extends StatefulWidget {
   State<PrimaryButton> createState() => _PrimaryButtonState();
 }
 
+/// يصغّر الزر قليلًا أثناء الضغط لإظهار تفاعل المستخدم.
 class _PrimaryButtonState extends State<PrimaryButton> {
   bool pressed = false;
 
@@ -96,6 +99,7 @@ class _PrimaryButtonState extends State<PrimaryButton> {
           )));
 }
 
+/// رسالة موحدة لحالات الفراغ والخطأ مع زر اختياري للمحاولة مجددًا.
 class StatusView extends StatelessWidget {
   final IconData icon;
   final String title, message;
@@ -152,6 +156,7 @@ class StatusView extends StatelessWidget {
       );
 }
 
+/// يرسم الإطار المتقطع حول رسالة الحالة.
 class _DashedBorderPainter extends CustomPainter {
   final Color color;
   _DashedBorderPainter(this.color);
@@ -179,6 +184,7 @@ class _DashedBorderPainter extends CustomPainter {
       oldDelegate.color != color;
 }
 
+/// مساحة مؤقتة تظهر أثناء تحميل المحتوى.
 class SkeletonBox extends StatefulWidget {
   final double? width, height;
   final double radius;
@@ -188,6 +194,7 @@ class SkeletonBox extends StatefulWidget {
   State<SkeletonBox> createState() => _SkeletonBoxState();
 }
 
+/// يحرّك لون مساحة التحميل ويوقف الحركة عند تعطيل الأنيميشن.
 class _SkeletonBoxState extends State<SkeletonBox>
     with SingleTickerProviderStateMixin {
   late final AnimationController controller = AnimationController(
@@ -220,6 +227,7 @@ class _SkeletonBoxState extends State<SkeletonBox>
       );
 }
 
+/// يعرض صورة TMDB المحفوظة مؤقتًا أو شعار التطبيق عند غيابها.
 class MovieImage extends StatelessWidget {
   final String path;
   final String size;
@@ -262,6 +270,7 @@ class MovieImage extends StatelessWidget {
   }
 }
 
+/// يبدّل حالة الفيلم في المفضلة ويعكسها في شكل الأيقونة.
 class FavoriteButton extends StatelessWidget {
   final Movie movie;
   const FavoriteButton(this.movie, {super.key});
@@ -281,6 +290,7 @@ class FavoriteButton extends StatelessWidget {
   }
 }
 
+/// بطاقة الفيلم: البوستر والتقييم والمفضلة والعنوان وسنة الإصدار.
 class PosterCard extends StatelessWidget {
   final Movie movie;
   final double? width;
@@ -346,6 +356,7 @@ class PosterCard extends StatelessWidget {
       );
 }
 
+/// شارة صغيرة تعرض تقييم الفيلم من عشرة.
 class RatingBadge extends StatelessWidget {
   final double rating;
   const RatingBadge(this.rating, {super.key});
@@ -378,6 +389,7 @@ class RatingBadge extends StatelessWidget {
       );
 }
 
+/// يعرض رسالة سريعة أسفل الشاشة للمستخدم.
 void showMessage(BuildContext context, String message) {
   ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(content: Text(message), duration: const Duration(seconds: 4)),

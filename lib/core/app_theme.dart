@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+/// ألوان الهوية البصرية المشتركة بين كل الشاشات.
 class AppColors {
   static const ink = Color(0xFF0B0809);
   static const charcoal = Color(0xFF151012);
@@ -22,15 +23,18 @@ class AppColors {
   static const disabled = Color(0xFF5E544F);
 }
 
+/// مسافات ثابتة للحفاظ على إيقاع موحد في الواجهة.
 class AppSpacing {
   static const xxs = 4.0, xs = 8.0, sm = 12.0, md = 16.0;
   static const lg = 20.0, xl = 24.0, xxl = 32.0, xxxl = 40.0, huge = 56.0;
 }
 
+/// أحجام تدوير زوايا العناصر.
 class AppRadius {
   static const xs = 4.0, sm = 8.0, md = 12.0, lg = 20.0, full = 999.0;
 }
 
+/// ألوان الواجهة التي تتبدل بين الوضع الفاتح والداكن.
 class CuePalette extends ThemeExtension<CuePalette> {
   final Color background,
       panel,
@@ -72,6 +76,7 @@ class CuePalette extends ThemeExtension<CuePalette> {
   );
 
   @override
+  /// ينشئ لوحة جديدة مع تغيير الألوان المطلوبة فقط.
   CuePalette copyWith({
     Color? background,
     Color? panel,
@@ -94,6 +99,7 @@ class CuePalette extends ThemeExtension<CuePalette> {
       );
 
   @override
+  /// يجعل الانتقال بين ثيمي الفاتح والداكن تدريجيًا.
   CuePalette lerp(ThemeExtension<CuePalette>? other, double t) {
     if (other is! CuePalette) return this;
     return CuePalette(
@@ -109,19 +115,23 @@ class CuePalette extends ThemeExtension<CuePalette> {
   }
 }
 
+/// يسهّل الوصول لألوان الثيم من أي Widget.
 extension CueTheme on BuildContext {
   CuePalette get colors => Theme.of(this).extension<CuePalette>()!;
 }
 
+/// يبني ثيم التطبيق من ألوان البراند والخطوط والمكونات المشتركة.
 class AppTheme {
   static ThemeData dark() => _build(CuePalette.dark, Brightness.dark);
   static ThemeData light() => _build(CuePalette.light, Brightness.light);
 
+  /// يستخدم خطًا مناسبًا للعناوين الإنجليزية مع إبقاء العربية بخطها.
   static TextStyle? movieTitleStyle(String title, TextStyle? base) =>
       RegExp(r'[\u0600-\u06FF]').hasMatch(title)
           ? base
           : GoogleFonts.cormorantGaramond(textStyle: base);
 
+  /// يضبط شكل النصوص والحقول والأزرار وفق لوحة الألوان المختارة.
   static ThemeData _build(CuePalette p, Brightness brightness) {
     final base = ThemeData(brightness: brightness, useMaterial3: true);
     final arabic = GoogleFonts.ibmPlexSansArabicTextTheme(base.textTheme);

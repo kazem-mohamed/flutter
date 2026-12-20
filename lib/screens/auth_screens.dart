@@ -8,6 +8,7 @@ import '../providers/app_providers.dart';
 import '../widgets/common.dart';
 import 'discovery_screens.dart';
 
+/// يختار شاشة البداية أو الدخول أو الرئيسية حسب حالة الحساب.
 class AuthGate extends StatelessWidget {
   const AuthGate({super.key});
   @override
@@ -19,6 +20,7 @@ class AuthGate extends StatelessWidget {
   }
 }
 
+/// شاشة انتظار قصيرة أثناء فحص الجلسة المحفوظة.
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
   @override
@@ -41,6 +43,7 @@ class SplashScreen extends StatelessWidget {
       );
 }
 
+/// نموذج مشترك لتسجيل الدخول وإنشاء الحساب.
 class AuthScreen extends StatefulWidget {
   final bool register;
   const AuthScreen({super.key, this.register = false});
@@ -48,6 +51,7 @@ class AuthScreen extends StatefulWidget {
   State<AuthScreen> createState() => _AuthScreenState();
 }
 
+/// يحتفظ بقيم النموذج ويتحقق منها قبل إرسالها إلى AuthProvider.
 class _AuthScreenState extends State<AuthScreen> {
   final _form = GlobalKey<FormState>();
   final _name = TextEditingController(), _email = TextEditingController();
@@ -62,6 +66,7 @@ class _AuthScreenState extends State<AuthScreen> {
     super.dispose();
   }
 
+  /// يتحقق من الحقول، ينفّذ العملية، ثم يفتح الصفحة الرئيسية عند النجاح.
   Future<void> _submit() async {
     if (!_form.currentState!.validate()) return;
     final auth = context.read<AuthProvider>();
@@ -73,6 +78,7 @@ class _AuthScreenState extends State<AuthScreen> {
       showMessage(context, auth.error ?? 'حاول تاني.');
       return;
     }
+    // يضيف رسالة ترحيب للحساب الجديد دون تعطيل الدخول إذا فشل حفظها.
     if (widget.register) {
       try {
         await context.read<NotificationsProvider>().add(
@@ -221,6 +227,7 @@ class _AuthScreenState extends State<AuthScreen> {
     );
   }
 
+  /// يرسم عنوانًا موحدًا فوق حقول النموذج.
   Widget _fieldLabel(BuildContext context, String label) => Padding(
         padding: const EdgeInsets.only(bottom: AppSpacing.xs),
         child: Text(
